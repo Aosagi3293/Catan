@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 各プレーヤーを表すクラス
+// 各プレーヤーのIDを表すクラス
 public class Player : MonoBehaviour
 {
     public int playerID;    // プレイヤーのID

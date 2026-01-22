@@ -99,10 +99,12 @@ public class TurnManager : MonoBehaviour
         ChangeState(TurnState.Acton);
     }
 
+    bool isLogShown = false;    // ログ表示用フラグ
     void Acton()
     {
         // 行動フェーズの処理
-        Debug.Log($"行動フェーズ");
+        if(!isLogShown) Debug.Log($"行動フェーズ"); // 一度だけ表示
+        isLogShown = true;  // ログ表示用フラグを立てる
 
         // 次の状態に変更
     //    ChangeState(TurnState.TurnEnd);
@@ -118,6 +120,7 @@ public class TurnManager : MonoBehaviour
     {
         // ターンの終了処理
         Debug.Log($"ターン終了");
+        isLogShown = false; // ログ表示用フラグリセット
 
         currentPlayerIndex++;
 
