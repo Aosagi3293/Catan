@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum ResourceType
 {
@@ -7,7 +7,8 @@ public enum ResourceType
     brick,  // レンガ
     sheep,  // 羊
     wheat,  // 小麦
-    ore     // 鉱石
+    ore,    // 鉱石
+    none,   // 資源なし
 }
 
 // 各プレイヤーの資源管理クラス
