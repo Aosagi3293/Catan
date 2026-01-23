@@ -66,7 +66,7 @@ public class MapTileManager : MonoBehaviour
     {
         for(int i = 0; i <= tileResources.Count; i++)
         {
-            if(i == tileResources.Count)
+            if(i == 0)  // 砂漠タイルの設定
             {
                 tiles[i].tileID = i; // タイルIDを設定
                 tiles[i].numberToken = 7; // 砂漠タイル
