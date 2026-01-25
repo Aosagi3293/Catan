@@ -49,11 +49,13 @@
   <ItemGroup>
     <Compile Include="Assets\Script\Manager\PlayerManager.cs" />
     <Compile Include="Assets\Script\Map\HexTile.cs" />
+    <Compile Include="Assets\Script\BoardGenerator.cs" />
     <Compile Include="Assets\Script\Map\MapTileManager.cs" />
-    <Compile Include="Assets\Script\RoadPoint.cs" />
+    <Compile Include="Assets\Script\Vertex.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
+    <Compile Include="Assets\Script\VertexEdgeBuilder.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
-    <Compile Include="Assets\Script\BuildPoint.cs" />
+    <Compile Include="Assets\Script\Edge.cs" />
     <Compile Include="Assets\Script\Player\Player.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
   </ItemGroup>

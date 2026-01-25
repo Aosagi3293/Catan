@@ -8,6 +8,8 @@ public class MapTileManager : MonoBehaviour
     private int mapNumberToken;  // タイルの番号
     private ResourceType resourceType;   // タイルの資源タイプ
 
+    public BoardGenerator boardGenerator;
+
     public List<HexTile> tiles;
 
     // タイルの資源タイプのリスト
@@ -43,15 +45,10 @@ public class MapTileManager : MonoBehaviour
         2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12
     };
 
-    private void Awake()
-    {
-        tiles = GetComponentsInChildren<HexTile>().ToList();
-    }
-
     private void Start()
     {
         ListShuffle();  // リストをシャッフル
-        AddTileDate();  // タイルデータを追加
+        ApplyTileData(boardGenerator.tiles);  // タイルデータを追加
     }
 
     // リストをシャッフルするメソッド
@@ -62,26 +59,38 @@ public class MapTileManager : MonoBehaviour
     }
 
     // タイルデータを追加するメソッド
-    private void AddTileDate()
+    private void ApplyTileData(List<HexTile> tiles)
     {
-        for(int i = 0; i <= tileResources.Count; i++)
+        // 念のための安全チェック
+        if (tiles.Count != 19)
         {
-            if(i == 0)  // 砂漠タイルの設定
-            {
-                tiles[i].tileID = i; // タイルIDを設定
-                tiles[i].numberToken = 7; // 砂漠タイル
-                tiles[i].resourceType = ResourceType.none;   // 砂漠タイル
-            }
-            else
-            {
-                tiles[i].tileID = i; // タイルIDを設定
-                tiles[i].numberToken = numberToken[i]; // タイルに番号を割り当て
-                tiles[i].resourceType = tileResources[i];   // タイルに資源タイプを割り当て
-            }
+            Debug.LogError($"tiles の数が不正です: {tiles.Count}");
+            return;
+        }
 
-            tiles[i].SetTileDate(tiles[i].numberToken,  tiles[i].resourceType);
+        if (tileResources.Count != 18 || numberToken.Count != 18)
+        {
+            Debug.LogError("資源 or 番号トークンの数が不正です");
+            return;
+        }
 
-            Debug.Log($"タイル{i + 1} : 資源タイプ = {resourceType}, タイル番号 = {numberToken}");
+        // 砂漠タイルの設定
+        tiles[0].tileID = 0;
+        tiles[0].resourceType = ResourceType.none;  // 砂漠タイル
+        tiles[0].numberToken = 7;   // 砂漠タイル
+        tiles[0].SetTileDate(tiles[0].numberToken, tiles[0].resourceType); // tileにアタッチ
+
+        // 残りの資源の割り当て
+        for (int i = 1; i < tiles.Count; i++)
+        {
+            // 0番は砂漠なので資源タイプ・タイル番号のlistを超えないよう調整
+            int dataIndex = i - 1;
+
+            tiles[i].tileID = i;    // タイルのID番号設定
+            tiles[i].resourceType = tileResources[dataIndex];   // 資源タイプの設定
+            tiles[i].numberToken = numberToken[dataIndex];  // 対応したさいころの出目を設定
+
+            tiles[i].SetTileDate(tiles[i].numberToken, tiles[i].resourceType);  // tileにアタッチ
         }
     }
 }
