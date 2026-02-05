@@ -90,4 +90,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   playerID: 0
-  resource: {fileID: 0}
+  resource: {fileID: 1719917631285074237}

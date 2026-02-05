@@ -8,9 +8,9 @@ public class MapTileManager : MonoBehaviour
     private int mapNumberToken;  // タイルの番号
     private ResourceType resourceType;   // タイルの資源タイプ
 
-    public BoardGenerator boardGenerator;
+    public HexRingPlacer hexRingPlacer;
 
-    public List<HexTile> tiles;
+    private List<HexTile> tiles;
 
     // タイルの資源タイプのリスト
     List<ResourceType> tileResources = new List<ResourceType>()
@@ -48,7 +48,7 @@ public class MapTileManager : MonoBehaviour
     private void Start()
     {
         ListShuffle();  // リストをシャッフル
-        ApplyTileData(boardGenerator.tiles);  // タイルデータを追加
+        ApplyTileData(hexRingPlacer.tiles);  // タイルデータを追加
     }
 
     // リストをシャッフルするメソッド
