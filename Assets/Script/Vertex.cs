@@ -7,6 +7,7 @@ public class Vertex : MonoBehaviour
     public Vector3 position;
 
     public List<HexTile> adjacentTiles = new List<HexTile>();
+    public List<Edge> adjacentEdges = new List<Edge>();
     public int ownerPlayerID = -1;  // -1 = 未建築
 
     /*
