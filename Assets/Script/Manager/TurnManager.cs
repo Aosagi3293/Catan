@@ -86,7 +86,7 @@ public class TurnManager : MonoBehaviour
 
         int diceResult = 0; // ダイスの合計値(リセット)
 
-        for(int i = 0; i <= 1; i++)
+        for(int i = 0; i < 2; i++)
         {
             int dice = Random.Range(1, 7);
     //        Debug.Log($"ダイス{i + 1}の結果： {dice}");
