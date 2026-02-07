@@ -1494,9 +1494,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 770381777}
   - {fileID: 1842549131}
   - {fileID: 1067368720}
-  - {fileID: 770381777}
   - {fileID: 1979896571}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2491,8 +2491,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62558844af8c59c4ea9395c8512dc7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabManager
+  edgePrefab: {fileID: 2673559782159046320, guid: 8da85fb5b5c09b4478470b45d8a0bf5c, type: 3}
+  vertexPrefab: {fileID: 4665968894874116622, guid: 2b50e4bb3e0814d40925352f82b1c57d, type: 3}
   housePrefab: {fileID: 4063005179192180482, guid: cdf7f4b8e5429ff40a25b238e21ee46d, type: 3}
-  roadPrefab: {fileID: 0}
+  roadPrefab: {fileID: 8961832427529261741, guid: 1ebf04cc69424f04ba3f8ea5ab76615b, type: 3}
 --- !u!1 &776380768
 GameObject:
   m_ObjectHideFlags: 0
