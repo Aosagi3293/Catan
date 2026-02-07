@@ -5,19 +5,19 @@ public class Edge
 {
     public Vertex a;
     public Vertex b;
+    
+    public bool hasRoad = false;
+    public Player owner = null;
 
     public Vector3 Center => (a.transform.position + b.transform.position) / 2f;
 
-    /*
-    public int edgeID;
-    public Vertex a;
-    public Vertex b;
+    // 道路の建築判定
+    public bool CanBuildRoad(Player p)
+    {
+        if(hasRoad) return false;
 
-    public int ownerPlayerID = -1;  // -1 = 未建築
+        if(a.owner == p || b.owner == p) return true;
 
-    public bool isOccupied; // 道路状態
-    public Player owner;    // 所持者プレイヤー
-    public Vertex PointA;   // 道路の一端の建築ポイント
-    public Vertex PointB;   // 道路のもう一端の建築ポイント
-    */
+        return false;
+    }
 }

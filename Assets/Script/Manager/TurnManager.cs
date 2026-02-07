@@ -107,8 +107,6 @@ public class TurnManager : MonoBehaviour
         isLogShown = true;  // ログ表示用フラグを立てる
 
         // 次の状態に変更
-    //    ChangeState(TurnState.TurnEnd);
-
         if(Input.GetKeyDown(KeyCode.Space))
         {
             // テスト用：スペースキーでターン終了
@@ -145,4 +143,3 @@ public class TurnManager : MonoBehaviour
         return PlayerManager.Instance.players[currentPlayerIndex];
     }
 }
-

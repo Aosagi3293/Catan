@@ -6,6 +6,10 @@ public class Player : MonoBehaviour
     public int playerID;    // プレイヤーのID
     public PlayerResourceManager resource;  // プレイヤーの資源管理クラス
 
+    public string playerName;
+    public Color playerColor;
+    public int victoryPoints = 0;
+
     // 資源を追加するメソッド
     public void AddResource(ResourceType type, int amount)
     {

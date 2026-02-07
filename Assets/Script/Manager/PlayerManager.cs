@@ -31,6 +31,16 @@ public class PlayerManager : MonoBehaviour
             Player p = obj.GetComponent<Player>();  // playerコンポーネントを取得
 
             p.playerID = i; // プレイヤーのID設定
+
+            // プレイヤーカラーの設定
+            switch(i)
+            {
+                case 0: p.playerColor = Color.red; break;
+                case 1: p.playerColor = Color.blue; break;
+                case 2: p.playerColor = Color.yellow; break;
+                case 3: p.playerColor = Color.green; break;
+            }
+
             players.Add(p); // プレイヤーのリストに追加
         }
     }
