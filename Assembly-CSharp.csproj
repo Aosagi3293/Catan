@@ -51,6 +51,7 @@
     <Compile Include="Assets\Script\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Map\HexTile.cs" />
     <Compile Include="Assets\Script\BoardGenerator.cs" />
+    <Compile Include="Assets\Script\EdgeView.cs" />
     <Compile Include="Assets\Script\Map\MapTileManager.cs" />
     <Compile Include="Assets\Script\Vertex.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="Assets\Script\Player\Player.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
+    <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
