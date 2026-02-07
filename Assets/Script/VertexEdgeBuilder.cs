@@ -40,7 +40,8 @@ public static class VertexEdgeBuilder
                 if (!vertexMap.TryGetValue(key, out Vertex v))
                 {
                     // ---可視化コード---
-                    GameObject vObj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    GameObject vObj = 
+                        GameObject.Instantiate(PrefabManager.Instance.edgePrefab);
 
                     vObj.transform.position = pos;
                     vObj.transform.localScale = Vector3.one * 0.1f;
@@ -91,7 +92,13 @@ public static class VertexEdgeBuilder
                     e.b.adjacentEdges.Add(e);
 
                     // ---可視化コード---
-                    GameObject edgeObj = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    GameObject edgeObj = 
+                        GameObject.Instantiate(PrefabManager.Instance.vertexPrefab);
+
+                    EdgeView view = edgeObj.AddComponent<EdgeView>();
+
+                    // 情報の共有化
+                    view.edgeData = e;
 
                     Vector3 posA = e.a.transform.position;
                     Vector3 posB = e.b.transform.position;

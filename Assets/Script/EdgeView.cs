@@ -3,7 +3,6 @@ using UnityEngine;
 public class EdgeView : MonoBehaviour
 {
     public Edge edgeData;
-    public GameObject roadPrefab;
 
     private void OnMouseDown()
     {
@@ -19,6 +18,6 @@ public class EdgeView : MonoBehaviour
         edgeData.hasRoad = true;
         edgeData.owner = p;
 
-        Instantiate(roadPrefab, transform.position, transform.rotation, transform);
+        Instantiate(PrefabManager.Instance.vertexPrefab, transform.position, transform.rotation, transform);
     } 
 }
