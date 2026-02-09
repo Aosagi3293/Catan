@@ -11,6 +11,7 @@ public class PrefabManager : MonoBehaviour
     [Header("建築用オブジェクト")]
     public GameObject housePrefab;
     public GameObject roadPrefab;
+    public GameObject cityPrefab;
 
     private void Awake()
     {

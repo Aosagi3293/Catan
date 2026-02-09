@@ -16,6 +16,8 @@ public class TurnManager : MonoBehaviour
 
     private TurnState currentState;
 
+    public bool isSetupPhase = true;    // 初期配置を確認するフラグ
+
     public int currentPlayerIndex = 0; // 現在のプレイヤーのインデックス
     private int maxPlayer = 4;  // プレイヤーの最大数
     

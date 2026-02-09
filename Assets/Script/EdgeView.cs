@@ -6,6 +6,8 @@ public class EdgeView : MonoBehaviour
 
     private void OnMouseDown()
     {
+        Debug.Log("クリックされた");
+
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
         if(!edgeData.CanBuildRoad(current)) return;
@@ -15,9 +17,13 @@ public class EdgeView : MonoBehaviour
 
     private void BuildRoad(Player p)
     {
+        Debug.Log("道路を建てる");
+
         edgeData.hasRoad = true;
         edgeData.owner = p;
 
-        Instantiate(PrefabManager.Instance.vertexPrefab, transform.position, transform.rotation, transform);
-    } 
+        GameObject road = Instantiate(PrefabManager.Instance.roadPrefab, transform.position, transform.rotation, transform);
+    
+        road.GetComponent<Renderer>().material.color = edgeData.owner.playerColor;
+    }
 }

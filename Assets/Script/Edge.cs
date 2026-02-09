@@ -11,12 +11,34 @@ public class Edge
 
     public Vector3 Center => (a.transform.position + b.transform.position) / 2f;
 
-    // 道路の建築判定
+    // 道の建設条件チェック
     public bool CanBuildRoad(Player p)
     {
+        // 既に道があるなら建築不可
         if(hasRoad) return false;
 
+        // 頂点a又は頂点bに他のプレイヤーの建築があれば建不可
+        if(a.owner != p && a.owner != null || 
+            b.owner != p && b.owner != null) return false;
+
+        // 頂点a又は頂点bに自身の建物があるのなら建設可能
         if(a.owner == p || b.owner == p) return true;
+
+        // 隣接している頂点に自身の建物があるかを調べる
+        if(IsConnectedToOwnRoad(p)) return true;
+
+        return false;
+    }
+
+    private bool IsConnectedToOwnRoad(Player p)
+    {
+        // 頂点aに同じ所有者の道があるなら建設可能
+        foreach(var edge in a.adjacentEdges)
+            if(edge.owner == p) return true;
+
+        // 頂点bに同じ所有者の道があるなら建設可能
+        foreach(var edge in b.adjacentEdges)
+            if(edge.owner == p) return true;
 
         return false;
     }
