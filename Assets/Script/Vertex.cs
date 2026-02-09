@@ -1,6 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum BuildingType
+{
+    None,   // 未建築
+    Settlement, // 家
+    City    // 街
+}
+
 public class Vertex : MonoBehaviour
 {
     public int vertexID;
@@ -9,10 +16,29 @@ public class Vertex : MonoBehaviour
     public List<HexTile> adjacentTiles = new List<HexTile>();
     public List<Edge> adjacentEdges = new List<Edge>();
 
-    //  建築の状態管理
+    // 建築の状態管理
     public bool isOccupied = false; // 建築状態
     public Player owner = null;    // 所有者プレイヤー
     public BuildingType buildingType = BuildingType.None;   // 現在の建築状態
+
+    // クリック判定
+    private void OnMouseDown()
+    {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        if(buildingType == BuildingType.Settlement)
+        {
+            // 頂点に何か建築されているならアップグレード処理
+            if(!CanUpgrade(current)) return;
+            UpgradeToCity();
+        }
+        else
+        {
+            // 頂点に何も建築されていないなら家の建築処理
+            if (!CanBuild(current)) return;
+            BuildSettlement();
+        }
+    }
 
     // 建築可能判定
     public bool CanBuild(Player p)
@@ -20,8 +46,12 @@ public class Vertex : MonoBehaviour
         // 既に建物があるなら建築不可
         if(isOccupied) return false;
 
-        // 自身の道が頂点につながっていなければ建築不可
-        if(!HasOwnRoad(p)) return false;
+        // 初期配置中でないことを確認
+        if(!TurnManager.Instance.isSetupPhase)
+        {
+            // 自身の道が頂点につながっていなければ建築不可
+            if(!HasOwnRoad(p)) return false;
+        }
 
         // この頂点から繋がっている「道」を知らべる
         foreach(var edge in adjacentEdges)
@@ -48,15 +78,6 @@ public class Vertex : MonoBehaviour
         return false;
     }
 
-    // クリック判定
-    private void OnMouseDown()
-    {
-        Player current = TurnManager.Instance.GetCurrentPlayer();
-        if (!CanBuild(current)) return;
-
-        BuildSettlement();
-    }
-
     // 家建築
     private void BuildSettlement()
     {
@@ -70,15 +91,36 @@ public class Vertex : MonoBehaviour
 
         house.GetComponent<Renderer>().material.color = owner.playerColor;
 
-        owner.victoryPoints +=1;
+        owner.victoryPoints += 1;
 
         house.transform.SetParent(transform);
     }
-}
 
-public enum BuildingType
-{
-    None,   // 未建築
-    Settlement, // 家
-    City    // 街
+    // アップグレード可能判定
+    public bool CanUpgrade(Player p)
+    {
+        // 自身の保有する家ならアップグレード可能
+        return owner == p && buildingType == BuildingType.Settlement;
+    }
+
+    // アップグレード
+    public void UpgradeToCity()
+    {
+        // ビルドタイプの変更
+        buildingType = BuildingType.City;
+
+        // 家を破壊
+        foreach (Transform child in transform)
+        Destroy(child.gameObject);
+
+        // 街を建設
+        GameObject city = 
+            Instantiate(PrefabManager.Instance.cityPrefab, transform.position, Quaternion.identity);
+
+        // 街の色をプレイヤーカラーに設定
+        city.GetComponent<Renderer>().material.color = owner.playerColor;
+
+        // 点数の加算
+        owner.victoryPoints += 1;
+    }
 }
