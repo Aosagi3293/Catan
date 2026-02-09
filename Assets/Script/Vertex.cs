@@ -23,8 +23,7 @@ public class Vertex : MonoBehaviour
         {
             Vertex other = edge.a == this ? edge.b : edge.a;
 
-            if(other.isOccupied)
-            return false;
+            if(other.isOccupied) return false;
         }
 
         return true;
