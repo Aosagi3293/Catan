@@ -22,7 +22,7 @@ public class EdgeView : MonoBehaviour
         edgeData.hasRoad = true;
         edgeData.owner = p;
 
-        GameObject road = Instantiate(PrefabManager.Instance.vertexPrefab, transform.position, transform.rotation, transform);
+        GameObject road = Instantiate(PrefabManager.Instance.roadPrefab, transform.position, transform.rotation, transform);
     
         road.GetComponent<Renderer>().material.color = edgeData.owner.playerColor;
     }

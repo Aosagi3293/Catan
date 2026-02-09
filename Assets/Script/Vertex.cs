@@ -15,24 +15,44 @@ public class Vertex : MonoBehaviour
     public BuildingType buildingType = BuildingType.None;   // 現在の建築状態
 
     // 建築可能判定
-    public bool CanBuild()
+    public bool CanBuild(Player p)
     {
+        // 既に建物があるなら建築不可
         if(isOccupied) return false;
 
+        // 自身の道が頂点につながっていなければ建築不可
+        if(!HasOwnRoad(p)) return false;
+
+        // この頂点から繋がっている「道」を知らべる
         foreach(var edge in adjacentEdges)
         {
+            // 繋がっている頂点が自身ならa自身でないならbを当てはめる
             Vertex other = edge.a == this ? edge.b : edge.a;
 
+            // 繋がっている頂点に所有者（自身又は他のプレイヤー）がいるなら建築不可
             if(other.isOccupied) return false;
         }
 
         return true;
     }
 
+    private bool HasOwnRoad(Player p)
+    {
+        // この地点に集まっている「道」を1本ずつ取り出す
+        foreach(var edge in adjacentEdges)
+        {
+            // その道の持ち主がプレイヤーp（自分）であれば、繋がっていると判断(true)
+            if(edge.owner == p) return true;
+        }
+
+        return false;
+    }
+
     // クリック判定
     private void OnMouseDown()
     {
-        if (!CanBuild()) return;
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+        if (!CanBuild(current)) return;
 
         BuildSettlement();
     }
