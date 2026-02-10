@@ -48,8 +48,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Script\Manager\PlayerManager.cs" />
+    <Compile Include="Assets\UIResources\UiText.cs" />
     <Compile Include="Assets\Script\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Map\HexTile.cs" />
+    <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\BoardGenerator.cs" />
     <Compile Include="Assets\Script\EdgeView.cs" />
     <Compile Include="Assets\Script\Map\MapTileManager.cs" />
@@ -64,6 +66,9 @@
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
     <Compile Include="Assets\Script\SetupRoadPlacer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\UIResources\TextLog.uxml" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

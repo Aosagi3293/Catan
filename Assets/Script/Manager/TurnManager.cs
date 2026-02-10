@@ -20,6 +20,8 @@ public class TurnManager : MonoBehaviour
     public GameState gameState = GameState.Start;
 
     public bool isSetupPhase => gameState == GameState.Setup;
+    
+    bool isDiceRolled = false;
 
     private int[] setupOrder = new int[]
     {
@@ -135,6 +137,9 @@ public class TurnManager : MonoBehaviour
 
     void DiceRoll()
     {
+        if(isDiceRolled) return;
+        isDiceRolled = true;
+
         // ダイスロールの処理
         Debug.Log($"ダイスを振る");
 
@@ -143,14 +148,16 @@ public class TurnManager : MonoBehaviour
         for(int i = 0; i < 2; i++)
         {
             int dice = Random.Range(1, 7);
-    //        Debug.Log($"ダイス{i + 1}の結果： {dice}");
+
+            GameManager.Instance.DiceResult(i, dice);
+            Debug.Log($"ダイス{i + 1}の結果： {dice}");
 
             diceResult += dice;
         }
     //    Debug.Log($"プレイヤー{currentPlayerIndex + 1}のダイスの結果： {diceResult}");
 
-        // 次の状態に変更
-        ChangeState(TurnState.Acton);
+        // UI起動
+        DiceUI.Instance.Open();
     }
 
     bool isLogShown = false;    // ログ表示用フラグ
@@ -186,9 +193,14 @@ public class TurnManager : MonoBehaviour
     }
 
     // 状態の変更メソッド
-    void ChangeState(TurnState newState)
+    public void ChangeState(TurnState newState)
     {
         currentState = newState;
+
+        if(newState == TurnState.DiceRoll)
+        {
+            isDiceRolled = false;
+        }
     }
 
     // 現在のプレイヤーを取得するメソッド
