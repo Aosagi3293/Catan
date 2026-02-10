@@ -58,10 +58,12 @@
     <Compile Include="Assets\Script\VertexEdgeBuilder.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Script\Edge.cs" />
+    <Compile Include="Assets\Script\Manager\GameManager.cs" />
     <Compile Include="Assets\Script\Player\Player.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
+    <Compile Include="Assets\Script\SetupRoadPlacer.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

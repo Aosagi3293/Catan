@@ -24,9 +24,13 @@ public class Vertex : MonoBehaviour
     // クリック判定
     private void OnMouseDown()
     {
+        // 街道建設待機中は家の建築禁止
+        if(SetupRoadPlacer.isWaitingRoad) return;
+
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
-        if(buildingType == BuildingType.Settlement)
+        if(buildingType == BuildingType.Settlement && 
+            !TurnManager.Instance.isSetupPhase)
         {
             // 頂点に何か建築されているならアップグレード処理
             if(!CanUpgrade(current)) return;
@@ -94,6 +98,11 @@ public class Vertex : MonoBehaviour
         owner.victoryPoints += 1;
 
         house.transform.SetParent(transform);
+
+        if(TurnManager.Instance.isSetupPhase)
+        {
+            SetupRoadPlacer.StartRoadPlacement(this);
+        }
     }
 
     // アップグレード可能判定
