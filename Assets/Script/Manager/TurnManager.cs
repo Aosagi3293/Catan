@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum TurnState
 {
+    None,
     TurnStart,
     DiceRoll,
     Acton,
@@ -16,7 +17,16 @@ public class TurnManager : MonoBehaviour
 
     private TurnState currentState;
 
-    public bool isSetupPhase = true;    // 初期配置を確認するフラグ
+    public GameState gameState = GameState.Start;
+
+    public bool isSetupPhase => gameState == GameState.Setup;
+
+    private int[] setupOrder = new int[]
+    {
+        0,1,2,3,3,2,1,0
+    };
+
+    private int setupIndex = 0;
 
     public int currentPlayerIndex = 0; // 現在のプレイヤーのインデックス
     private int maxPlayer = 4;  // プレイヤーの最大数
@@ -34,9 +44,47 @@ public class TurnManager : MonoBehaviour
         Instance = this;
     }
 
-    void Start()
+    private void Start()
     {
-        // リセット用
+        ChangeState(TurnState.None);
+
+        StartSetupPhase();
+    }
+
+    private void StartSetupPhase()
+    {
+        gameState = GameState.Setup;
+        setupIndex = 0;
+
+        currentPlayerIndex = setupOrder[setupIndex];
+
+        Debug.Log($"初期配置：プレイヤー{currentPlayerIndex + 1}");
+    }
+
+    public void OnSetupBuildComplete()
+    {
+        setupIndex++;
+
+        // 8回終わったかの確認
+        if(setupIndex >= setupOrder.Length)
+        {
+            EndSetupPhase();
+            return;
+        }
+
+        currentPlayerIndex = setupOrder[setupIndex];
+
+        Debug.Log($"次の初期配置：プレイヤー{currentPlayerIndex + 1}");
+    }
+
+    private void EndSetupPhase()
+    {
+        Debug.Log("初期配置終了");
+
+        gameState = GameState.Play;
+
+        currentPlayerIndex = 0;
+
         ChangeState(TurnState.TurnStart);
     }
 
@@ -49,6 +97,10 @@ public class TurnManager : MonoBehaviour
     {
         switch(currentState)
         {
+            case TurnState.None:
+                // 待機
+                
+                break;
             case TurnState.TurnStart:
                 // TurnStartのターン処理
                 TurnStart();

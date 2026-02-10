@@ -1474,6 +1474,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 559802688}
+  - component: {fileID: 559802689}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1500,6 +1501,18 @@ Transform:
   - {fileID: 1979896571}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &559802689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559802687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa187f72b4861e459f320c8c6abe3f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1 &562514765
 GameObject:
   m_ObjectHideFlags: 0
@@ -6222,7 +6235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ff9a58d3b296504aa8337b30baa1c51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
-  isSetupPhase: 1
+  gameState: 0
   currentPlayerIndex: 0
 --- !u!1 &1910642389
 GameObject:
