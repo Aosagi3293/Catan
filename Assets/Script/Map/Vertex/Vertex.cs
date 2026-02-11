@@ -90,6 +90,14 @@ public class Vertex : MonoBehaviour
 
         owner = TurnManager.Instance.GetCurrentPlayer();
 
+        // 家の建築数カウント
+        owner.settlementCount++;
+
+        if(TurnManager.Instance.gameState == GameState.Setup && owner.settlementCount == 2)
+        {
+            InitialResourceDistributor.Distribute(this, owner);
+        }
+
         GameObject house = 
             Instantiate(PrefabManager.Instance.housePrefab, transform.position, Quaternion.identity);
 
