@@ -47,25 +47,26 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.2f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Script\Manager\MapTileManager.cs" />
     <Compile Include="Assets\Script\Manager\PlayerManager.cs" />
     <Compile Include="Assets\UIResources\UiText.cs" />
-    <Compile Include="Assets\Script\HexRingPlacer.cs" />
-    <Compile Include="Assets\Script\Map\HexTile.cs" />
+    <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\BoardGenerator.cs" />
-    <Compile Include="Assets\Script\EdgeView.cs" />
-    <Compile Include="Assets\Script\Map\MapTileManager.cs" />
-    <Compile Include="Assets\Script\Vertex.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
-    <Compile Include="Assets\Script\VertexEdgeBuilder.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
-    <Compile Include="Assets\Script\Edge.cs" />
     <Compile Include="Assets\Script\Manager\GameManager.cs" />
+    <Compile Include="Assets\Script\Map\Edge\Edge.cs" />
     <Compile Include="Assets\Script\Player\Player.cs" />
+    <Compile Include="Assets\Script\Map\VertexEdgeBuilder.cs" />
+    <Compile Include="Assets\Script\Map\Vertex\Vertex.cs" />
+    <Compile Include="Assets\Script\Map\Tile\HexTile.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
+    <Compile Include="Assets\Script\Map\Edge\EdgeView.cs" />
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
-    <Compile Include="Assets\Script\SetupRoadPlacer.cs" />
+    <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />
+    <Compile Include="Assets\Script\System\ResourceDistributor\ResourceDistributor.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\UIResources\TextLog.uxml" />
