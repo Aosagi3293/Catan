@@ -143,21 +143,22 @@ public class TurnManager : MonoBehaviour
         // ダイスロールの処理
         Debug.Log($"ダイスを振る");
 
-        int diceResult = 0; // ダイスの合計値(リセット)
+        int total = 0; // ダイスの合計値(リセット)
 
         for(int i = 0; i < 2; i++)
         {
             int dice = Random.Range(1, 7);
 
             GameManager.Instance.DiceResult(i, dice);
-            Debug.Log($"ダイス{i + 1}の結果： {dice}");
 
-            diceResult += dice;
+            total += dice;
         }
-    //    Debug.Log($"プレイヤー{currentPlayerIndex + 1}のダイスの結果： {diceResult}");
 
         // UI起動
         DiceUI.Instance.Open();
+
+        // 資源配布
+        ResourceDistributor.Instance.Distribute(total);
     }
 
     bool isLogShown = false;    // ログ表示用フラグ

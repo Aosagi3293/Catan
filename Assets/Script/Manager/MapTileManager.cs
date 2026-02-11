@@ -49,6 +49,9 @@ public class MapTileManager : MonoBehaviour
     {
         ListShuffle();  // リストをシャッフル
         ApplyTileData(hexRingPlacer.tiles);  // タイルデータを追加
+
+        // タイル情報を資源配布用Listに受け渡し
+        ResourceDistributor.Instance.allHexTiles = hexRingPlacer.tiles;
     }
 
     // リストをシャッフルするメソッド
