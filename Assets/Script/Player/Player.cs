@@ -10,6 +10,8 @@ public class Player : MonoBehaviour
     public Color playerColor;
     public int victoryPoints = 0;
 
+    public int settlementCount = 0;
+
     // 資源を追加するメソッド
     public void AddResource(ResourceType type, int amount)
     {
