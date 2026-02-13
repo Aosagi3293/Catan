@@ -24,8 +24,6 @@ public class UiText : MonoBehaviour
         diceB = root.Q<Button>("DiesBLog");
         totalLog = root.Q<Label>("TotalLog");
 
-        totalLog.style.display = DisplayStyle.None;
-
         // クリックイベント登録
         diceA.clicked += StopDiceA;
         diceB.clicked += StopDiceB;
@@ -33,21 +31,37 @@ public class UiText : MonoBehaviour
         // ボタン非表示
         diceA.style.display = DisplayStyle.None;
         diceB.style.display = DisplayStyle.None;
+
+        // テキスト非表示
+        totalLog.style.display = DisplayStyle.None;
     }
 
     public void ResetUI()
     {
+        var uiDocument = GetComponent<UIDocument>();
+        var root = uiDocument.rootVisualElement;
+
+        diceA = root.Q<Button>("DiesALog");
+        diceB = root.Q<Button>("DiesBLog");
+        totalLog = root.Q<Label>("TotalLog");
+
+        // クリックイベント登録
+        diceA.clicked += StopDiceA;
+        diceB.clicked += StopDiceB;
+
+        // ボタン表示
+        diceA.style.display = DisplayStyle.Flex;
+        diceB.style.display = DisplayStyle.Flex;
+
+        // テキスト非表示
+        totalLog.style.display = DisplayStyle.None;
+
         isRolling = true;
 
         isAStopped = false;
         isBStopped = false;
 
         isTotalShowing = false;
-
-        diceA.style.display = DisplayStyle.Flex;
-        diceB.style.display = DisplayStyle.Flex;
-
-        totalLog.style.display = DisplayStyle.None;
 
         diceA.text = "";
         diceB.text = "";
@@ -123,6 +137,6 @@ public class UiText : MonoBehaviour
         DiceUI.Instance.Close();
 
         // ターン進行
-        TurnManager.Instance.ChangeState(TurnState.Acton);
+        TurnManager.Instance.ChangeState(TurnState.Action);
     }
 }

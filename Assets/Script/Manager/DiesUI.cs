@@ -6,6 +6,14 @@ public class DiceUI : MonoBehaviour
 
     private void Awake()
     {
+        // If文でInstanceがnullでない、かつInstanceが自分自身でない場合はインスタンスを破壊する
+        if(Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // そうでなければInstanceに自分自身を代入する
         Instance = this;
     }
 

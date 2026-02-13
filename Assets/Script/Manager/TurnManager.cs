@@ -5,7 +5,7 @@ public enum TurnState
     None,
     TurnStart,
     DiceRoll,
-    Acton,
+    Action,
     TurnEnd
 }
 
@@ -113,9 +113,9 @@ public class TurnManager : MonoBehaviour
                 DiceRoll();
 
                 break;
-            case TurnState.Acton:
-                // Actonのターン処理
-                Acton();
+            case TurnState.Action:
+                // Actionのターン処理
+                Action();
 
                 break;
             case TurnState.TurnEnd:
@@ -162,7 +162,7 @@ public class TurnManager : MonoBehaviour
     }
 
     bool isLogShown = false;    // ログ表示用フラグ
-    void Acton()
+    void Action()
     {
         // 行動フェーズの処理
         if(!isLogShown) Debug.Log($"行動フェーズ"); // 一度だけ表示
@@ -196,12 +196,9 @@ public class TurnManager : MonoBehaviour
     // 状態の変更メソッド
     public void ChangeState(TurnState newState)
     {
-        currentState = newState;
+        if(newState == TurnState.DiceRoll) isDiceRolled = false;
 
-        if(newState == TurnState.DiceRoll)
-        {
-            isDiceRolled = false;
-        }
+        currentState = newState;
     }
 
     // 現在のプレイヤーを取得するメソッド
