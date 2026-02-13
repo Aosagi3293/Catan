@@ -15,15 +15,25 @@ public class EdgeView : MonoBehaviour
             BuildRoad(current);
 
             SetupRoadPlacer.CompleteRoad();
+
             return;
         }
 
         // 通常時
         if(!edgeData.CanBuildRoad(current)) return;
 
-        BuildRoad(current);
+        if (BuildCostManager.Instance.PayCost(current, BuildType.House))
+        {
+            BuildRoad(current);
+            Debug.Log("道を建設");
+        }
+        else
+        {
+            Debug.Log("資源不足で建設不可");
+        }
     }
 
+    // 道の作成
     private void BuildRoad(Player p)
     {
         edgeData.hasRoad = true;

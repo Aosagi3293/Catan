@@ -28,7 +28,7 @@ public class ResourceDistributor : MonoBehaviour
         foreach(var hex in allHexTiles)
         {
             // 砂漠除外
-            if(hex.resourceType == ResourceType.none)
+            if(hex.resourceType == ResourceType.None)
                 continue;
 
             if(hex.numberToken == diceNumber)

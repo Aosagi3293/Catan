@@ -15,28 +15,28 @@ public class MapTileManager : MonoBehaviour
     // タイルの資源タイプのリスト
     List<ResourceType> tileResources = new List<ResourceType>()
     {
-        ResourceType.wood,  //木材
-        ResourceType.wood,
-        ResourceType.wood,
-        ResourceType.wood,
+        ResourceType.Wood,  //木材
+        ResourceType.Wood,
+        ResourceType.Wood,
+        ResourceType.Wood,
 
-        ResourceType.brick, // レンガ
-        ResourceType.brick,
-        ResourceType.brick,
+        ResourceType.Brick, // レンガ
+        ResourceType.Brick,
+        ResourceType.Brick,
 
-        ResourceType.sheep, // 羊
-        ResourceType.sheep,
-        ResourceType.sheep,
-        ResourceType.sheep,
+        ResourceType.Sheep, // 羊
+        ResourceType.Sheep,
+        ResourceType.Sheep,
+        ResourceType.Sheep,
 
-        ResourceType.wheat, // 小麦
-        ResourceType.wheat,
-        ResourceType.wheat,
-        ResourceType.wheat,
+        ResourceType.Wheat, // 小麦
+        ResourceType.Wheat,
+        ResourceType.Wheat,
+        ResourceType.Wheat,
 
-        ResourceType.ore,   // 鉱石
-        ResourceType.ore,
-        ResourceType.ore,
+        ResourceType.Ore,   // 鉱石
+        ResourceType.Ore,
+        ResourceType.Ore,
     };
 
     // タイルの番号のリスト
@@ -79,7 +79,7 @@ public class MapTileManager : MonoBehaviour
 
         // 砂漠タイルの設定
         tiles[0].tileID = 0;
-        tiles[0].resourceType = ResourceType.none;  // 砂漠タイル
+        tiles[0].resourceType = ResourceType.None;  // 砂漠タイル
         tiles[0].numberToken = 7;   // 砂漠タイル
         tiles[0].SetTileDate(tiles[0].numberToken, tiles[0].resourceType); // tileにアタッチ
 
