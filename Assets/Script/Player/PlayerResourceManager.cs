@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 public enum ResourceType
 {
-    wood,   // 木材
-    brick,  // レンガ
-    sheep,  // 羊
-    wheat,  // 小麦
-    ore,    // 鉱石
-    none,   // 資源なし
+    Wood,   // 木材
+    Brick,  // レンガ
+    Sheep,  // 羊
+    Wheat,  // 小麦
+    Ore,    // 鉱石
+    None,   // 資源なし
 }
 
 // 各プレイヤーの資源管理クラス
@@ -28,6 +28,8 @@ public class PlayerResourceManager : MonoBehaviour
         // すべての資源を初期化
         foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
         {
+            if(type == ResourceType.None) continue;
+
             resources[type] = 0;
         }
     }
@@ -41,6 +43,13 @@ public class PlayerResourceManager : MonoBehaviour
     // 指定した資源を追加するメソッド
     public void Add(ResourceType type, int amount)
     {
+        if(type == ResourceType.None) return;
+
+        if(!resources.ContainsKey(type))
+        {
+            resources[type] = 0;
+        }
+
         resources[type] += amount;
     //    Debug.Log($"{type} +{amount} => {resources[type]}");
     }
@@ -48,6 +57,14 @@ public class PlayerResourceManager : MonoBehaviour
     // 指定した資源を削除するメソッド
     public bool Remove(ResourceType type, int amount)
     {
+        if(type == ResourceType.None) return false;
+
+        if(!resources.ContainsKey(type))
+        {
+            Debug.LogError($"{type} が未定義");
+            return false;
+        }
+
         if(resources[type] < amount)
         {
             Debug.Log($"{type} が足りません");
@@ -55,7 +72,6 @@ public class PlayerResourceManager : MonoBehaviour
         }
 
         resources[type] -= amount;
-    //    Debug.Log($"{type} -{amount} => {resources[type]}");
         return true;
     }
 
@@ -64,35 +80,39 @@ public class PlayerResourceManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.R))
         {
+            Debug.Log($"木: {Get(ResourceType.Wood)} レンガ: {Get(ResourceType.Brick)} 羊: {Get(ResourceType.Sheep)} 小麦: {Get(ResourceType.Wheat)} 鉱石: {Get(ResourceType.Ore)}");
+
+            /*
             // テスト用全資源数確認
             foreach(var resource in resources)
             {
                 Debug.Log($"{resource.Key} : {resource.Value}");
             }
+            */
         }
 
         // 各資源の増加
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
-            Add(ResourceType.wood, 1);
-            Add(ResourceType.brick, 2);
-            Add(ResourceType.sheep, 3);
-            Add(ResourceType.wheat, 4);
-            Add(ResourceType.ore, 5);
+            Add(ResourceType.Wood, 1);
+            Add(ResourceType.Brick, 1);
+            Add(ResourceType.Sheep, 1);
+            Add(ResourceType.Wheat, 1);
+            Add(ResourceType.Ore, 1);
 
-            Debug.Log($"木: {Get(ResourceType.wood)} レンガ: {Get(ResourceType.brick)} 羊: {Get(ResourceType.sheep)} 小麦: {Get(ResourceType.wheat)} 鉱石: {Get(ResourceType.ore)}");
+            Debug.Log($"木: {Get(ResourceType.Wood)} レンガ: {Get(ResourceType.Brick)} 羊: {Get(ResourceType.Sheep)} 小麦: {Get(ResourceType.Wheat)} 鉱石: {Get(ResourceType.Ore)}");
         }
 
         // 各資源の減少
         if(Input.GetKeyDown(KeyCode.Alpha2))
         {
-            Remove(ResourceType.wood, 1);
-            Remove(ResourceType.brick, 2);
-            Remove(ResourceType.sheep, 3);
-            Remove(ResourceType.wheat, 4);
-            Remove(ResourceType.ore, 5);
+            Remove(ResourceType.Wood, 1);
+            Remove(ResourceType.Brick, 1);
+            Remove(ResourceType.Sheep, 1);
+            Remove(ResourceType.Wheat, 1);
+            Remove(ResourceType.Ore, 1);
 
-            Debug.Log($"木: {Get(ResourceType.wood)} レンガ: {Get(ResourceType.brick)} 羊: {Get(ResourceType.sheep)} 小麦: {Get(ResourceType.wheat)} 鉱石: {Get(ResourceType.ore)}");
+            Debug.Log($"木: {Get(ResourceType.Wood)} レンガ: {Get(ResourceType.Brick)} 羊: {Get(ResourceType.Sheep)} 小麦: {Get(ResourceType.Wheat)} 鉱石: {Get(ResourceType.Ore)}");
         }
     }
 }

@@ -8,7 +8,7 @@ public static class InitialResourceDistributor
 
         foreach(var tile in v.adjacentTiles)
         {
-            if(tile.resourceType == ResourceType.none) continue;
+            if(tile.resourceType == ResourceType.None) continue;
 
             p.AddResource(tile.resourceType, 1);
 
