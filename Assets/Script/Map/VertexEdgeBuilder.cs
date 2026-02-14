@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public static class VertexEdgeBuilder
 {
+    static float vertexYOffset = 0.1f;
+
     struct VertexKey
     {
         public int x;
@@ -130,7 +132,7 @@ public static class VertexEdgeBuilder
 
             vertices[i] = new Vector3(
                 center.x + r * Mathf.Cos(angle),
-                center.y,
+                center.y + vertexYOffset,
                 center.z + r * Mathf.Sin(angle)
             );
         }
