@@ -44,7 +44,7 @@ public class Vertex : MonoBehaviour
         {
             // 頂点に何か建築されているならアップグレード処理
             if(!CanUpgrade(current)) return;
-            if (BuildCostManager.Instance.PayCost(current, BuildType.House))
+            if (BuildCostManager.Instance.PayCost(current, BuildType.City))
             {
                 UpgradeToCity();
                 Debug.Log("都市にアップグレード");
