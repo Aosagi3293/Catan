@@ -24,6 +24,8 @@ public class Vertex : MonoBehaviour
     // クリック判定
     private void OnMouseDown()
     {
+        if(TurnManager.Instance.gameState == GameState.Result) return;
+
         // 街道建設待機中は家の建築禁止
         if(SetupRoadPlacer.isWaitingRoad) return;
 
@@ -129,7 +131,11 @@ public class Vertex : MonoBehaviour
 
         house.GetComponent<Renderer>().material.color = owner.playerColor;
 
+        // 得点の加算
         owner.victoryPoints += 1;
+
+        // 勝利判定
+        VictoryManager.Instance.CheckVictory(owner);
 
         house.transform.SetParent(transform);
 
@@ -165,5 +171,8 @@ public class Vertex : MonoBehaviour
 
         // 点数の加算
         owner.victoryPoints += 1;
+
+        // 勝利判定
+        VictoryManager.Instance.CheckVictory(owner);
     }
 }

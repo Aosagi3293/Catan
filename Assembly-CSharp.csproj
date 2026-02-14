@@ -53,6 +53,7 @@
     <Compile Include="Assets\UIResources\UiText.cs" />
     <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
+    <Compile Include="Assets\Script\Manager\VictoryManager.cs" />
     <Compile Include="Assets\Script\BoardGenerator.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />

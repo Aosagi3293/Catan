@@ -97,6 +97,12 @@ public class TurnManager : MonoBehaviour
 
     void UpdateTurn()
     {
+        if(gameState != GameState.Play) 
+        {
+            currentState = TurnState.None;
+            return;
+        }
+
         switch(currentState)
         {
             case TurnState.None:
