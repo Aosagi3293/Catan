@@ -81,14 +81,6 @@ public class PlayerResourceManager : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.R))
         {
             Debug.Log($"木: {Get(ResourceType.Wood)} レンガ: {Get(ResourceType.Brick)} 羊: {Get(ResourceType.Sheep)} 小麦: {Get(ResourceType.Wheat)} 鉱石: {Get(ResourceType.Ore)}");
-
-            /*
-            // テスト用全資源数確認
-            foreach(var resource in resources)
-            {
-                Debug.Log($"{resource.Key} : {resource.Value}");
-            }
-            */
         }
 
         // 各資源の増加

@@ -22,7 +22,7 @@ public class EdgeView : MonoBehaviour
         // 通常時
         if(!edgeData.CanBuildRoad(current)) return;
 
-        if (BuildCostManager.Instance.PayCost(current, BuildType.House))
+        if (BuildCostManager.Instance.PayCost(current, BuildType.Road))
         {
             BuildRoad(current);
             Debug.Log("道を建設");
