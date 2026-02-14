@@ -43,7 +43,7 @@ public static class VertexEdgeBuilder
                 {
                     // ---可視化コード---
                     GameObject vObj = 
-                        GameObject.Instantiate(PrefabManager.Instance.edgePrefab);
+                        GameObject.Instantiate(PrefabManager.Instance.vertexPrefab);
 
                     vObj.transform.position = pos;
                     vObj.transform.localScale = Vector3.one * 0.1f;
@@ -95,7 +95,7 @@ public static class VertexEdgeBuilder
 
                     // ---可視化コード---
                     GameObject edgeObj = 
-                        GameObject.Instantiate(PrefabManager.Instance.vertexPrefab);
+                        GameObject.Instantiate(PrefabManager.Instance.edgePrefab);
 
                     EdgeView view = edgeObj.AddComponent<EdgeView>();
 

@@ -498,7 +498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f2b36feaa7c6524b8fb5af791ad7c6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexRingPlacer
-  hexPrefab: {fileID: 1037640454109467826, guid: 0d8762ea3f0c0c14990ed1c827beab17, type: 3}
+  hexPrefab: {fileID: 8830524448515939395, guid: 10d6ab07953802148bf2019594178dbf, type: 3}
   size: 0.5
   tiles: []
 --- !u!4 &305409757
@@ -2553,8 +2553,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62558844af8c59c4ea9395c8512dc7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabManager
-  edgePrefab: {fileID: 2673559782159046320, guid: 8da85fb5b5c09b4478470b45d8a0bf5c, type: 3}
-  vertexPrefab: {fileID: 4665968894874116622, guid: 2b50e4bb3e0814d40925352f82b1c57d, type: 3}
+  edgePrefab: {fileID: 4665968894874116622, guid: 2b50e4bb3e0814d40925352f82b1c57d, type: 3}
+  vertexPrefab: {fileID: 2673559782159046320, guid: 8da85fb5b5c09b4478470b45d8a0bf5c, type: 3}
   housePrefab: {fileID: 4063005179192180482, guid: cdf7f4b8e5429ff40a25b238e21ee46d, type: 3}
   roadPrefab: {fileID: 8961832427529261741, guid: 1ebf04cc69424f04ba3f8ea5ab76615b, type: 3}
   cityPrefab: {fileID: 8679612315623225102, guid: 961485ff2a782f74987ed97015de0186, type: 3}
