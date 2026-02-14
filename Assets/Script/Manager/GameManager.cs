@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    // ダイスの結果を記録s
     public void DiceResult(int i, int dies)
     {
         if(i == 0) diesAResult = dies;

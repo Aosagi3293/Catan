@@ -6,6 +6,8 @@ public class EdgeView : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if(TurnManager.Instance.gameState == GameState.Result) return;
+
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
         if(TurnManager.Instance.isSetupPhase)
