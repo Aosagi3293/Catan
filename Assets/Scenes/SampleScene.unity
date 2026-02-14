@@ -498,7 +498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f2b36feaa7c6524b8fb5af791ad7c6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexRingPlacer
-  hexPrefab: {fileID: 1037640454109467826, guid: 0d8762ea3f0c0c14990ed1c827beab17, type: 3}
+  hexPrefab: {fileID: 8830524448515939395, guid: 10d6ab07953802148bf2019594178dbf, type: 3}
   size: 0.5
   tiles: []
 --- !u!4 &305409757
