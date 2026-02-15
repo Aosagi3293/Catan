@@ -53,7 +53,7 @@ public class PlayerResourceManager : MonoBehaviour
         resources[type] += amount;
 
         // 資源UIを増加させる
-    //    ResourcesText.Instance.UiUpdate();
+        ResourcesText.Instance.UiUpdate();
     }
 
     // 指定した資源を削除するメソッド

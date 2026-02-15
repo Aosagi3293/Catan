@@ -6,6 +6,7 @@ public class ResourcesText : MonoBehaviour
     // シングルトンの実装
     public static ResourcesText Instance {get; private set;}
 
+    VisualElement res;
     Label Wood;
     Label Brick;
     Label Sheep;
@@ -35,6 +36,9 @@ public class ResourcesText : MonoBehaviour
     {
         var uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
+
+        res = root.Q<VisualElement>("VisualElement");
+        res.pickingMode = PickingMode.Ignore;
         
         Wood = root.Q<Label>("Wood");
         Brick = root.Q<Label>("Brick");
@@ -48,11 +52,7 @@ public class ResourcesText : MonoBehaviour
     {
         var display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
-        Wood.style.display = display;
-        Brick.style.display = display;
-        Sheep.style.display = display;
-        Wheat.style.display = display;
-        Ore.style.display = display;
+        res.style.display = display;
     }
 
     public void UiUpdate()
