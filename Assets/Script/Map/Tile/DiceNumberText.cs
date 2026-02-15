@@ -16,5 +16,9 @@ public class DiceNumberText : MonoBehaviour
 
         // テキストをダイス番号に入力
         text.text = tile.numberToken.ToString();
+
+        // 6・8は赤色に変更
+        if(tile.numberToken == 6 || tile.numberToken == 8)
+        text.color = new Color(0.55f, 0.0f, 0.0f, 1f);
     }
 }

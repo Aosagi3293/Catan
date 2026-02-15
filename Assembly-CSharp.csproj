@@ -63,6 +63,7 @@
     <Compile Include="Assets\Script\Manager\BuildCostManager.cs" />
     <Compile Include="Assets\Script\Player\Player.cs" />
     <Compile Include="Assets\Script\Map\VertexEdgeBuilder.cs" />
+    <Compile Include="Assets\Script\Map\Tile\ResourceVisual.cs" />
     <Compile Include="Assets\Script\Map\Vertex\Vertex.cs" />
     <Compile Include="Assets\Script\Map\Tile\HexTile.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />

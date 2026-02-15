@@ -603,7 +603,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6830127, y: -0.18301266, z: 0.18301266, w: 0.6830127}
-  m_LocalPosition: {x: 0.1, y: 3.78, z: 0.05}
+  m_LocalPosition: {x: 0, y: 4.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1398,6 +1398,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &530597275
@@ -1507,6 +1508,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &559802687
@@ -1888,6 +1890,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &637360004
@@ -2143,6 +2146,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &707444008
@@ -2252,6 +2256,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &750992568
@@ -2361,6 +2366,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &753987787
@@ -2553,6 +2559,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62558844af8c59c4ea9395c8512dc7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabManager
+  resourceVisuals:
+  - type: 5
+    mesh: {fileID: 4300000, guid: e27847ed6b4fb8b40a46d6da4458be31, type: 3}
+    material: {fileID: 2100000, guid: ffe33dfadf363db4eb4fc5e5da0b4ffc, type: 2}
+  - type: 0
+    mesh: {fileID: 4300000, guid: d3b607ed9a1f9d648bf57d9824ca4815, type: 3}
+    material: {fileID: 2100000, guid: 8891b2fd045efce45b1ba5926d27f2b2, type: 2}
+  - type: 1
+    mesh: {fileID: 4300000, guid: cd047a952caac4d4ea652e6dfb302c08, type: 3}
+    material: {fileID: 2100000, guid: a2da37528f93ec744ba83aa1ab8d777e, type: 2}
+  - type: 2
+    mesh: {fileID: 4300000, guid: c874fa2b3ce8f8246bc08b7b8a1c6c09, type: 3}
+    material: {fileID: 2100000, guid: 0971ddc3dcc3f514bb964d389799c7dc, type: 2}
+  - type: 3
+    mesh: {fileID: 4300000, guid: 16a68787b633c3a4da4a11f4483a97f5, type: 3}
+    material: {fileID: 2100000, guid: e68d55909439c3c41a881463ce2a7fe7, type: 2}
+  - type: 4
+    mesh: {fileID: 4300000, guid: ccdd7a81038dd364c8f5840ed598474e, type: 3}
+    material: {fileID: 2100000, guid: 7978f5d45cf7f5a4bb08b49f4e2339b6, type: 2}
   edgePrefab: {fileID: 4665968894874116622, guid: 2b50e4bb3e0814d40925352f82b1c57d, type: 3}
   vertexPrefab: {fileID: 2673559782159046320, guid: 8da85fb5b5c09b4478470b45d8a0bf5c, type: 3}
   housePrefab: {fileID: 4063005179192180482, guid: cdf7f4b8e5429ff40a25b238e21ee46d, type: 3}
@@ -3135,6 +3160,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &910882118
@@ -3875,6 +3901,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1154005328
@@ -4057,6 +4084,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1186060956
@@ -4660,6 +4688,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1431956552
@@ -4769,6 +4798,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1467358462
@@ -4951,6 +4981,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1493614363
@@ -5530,6 +5561,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1669256102
@@ -5712,6 +5744,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1690487596
@@ -6198,6 +6231,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1781957036
@@ -6427,6 +6461,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1835421126
@@ -6700,6 +6735,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1938514198
@@ -6882,6 +6918,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
   Radius: 1
 --- !u!1 &1979896570

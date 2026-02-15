@@ -308,6 +308,7 @@ MonoBehaviour:
   tileID: 0
   resourceType: 0
   numberToken: 0
+  resourceVisual: {fileID: 3000182367100071589}
   vertices: []
   Radius: 1
 --- !u!1 &7208857722798992210
