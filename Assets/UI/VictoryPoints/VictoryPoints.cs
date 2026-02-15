@@ -46,7 +46,7 @@ public class VictoryPoints : MonoBehaviour
 
         if(players == null || players.Count == 0)
         {
-            Debug.LogWarning("Player list is empty");
+            Debug.LogWarning("Playerがnullです");
             return;
         }
 

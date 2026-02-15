@@ -61,6 +61,9 @@ public class TurnManager : MonoBehaviour
         currentPlayerIndex = setupOrder[setupIndex];
 
         Debug.Log($"初期配置：プレイヤー{currentPlayerIndex + 1}");
+
+        // ターンテキストの更新
+        TurnText.Instance.UiUpdate();
     }
 
     public void OnSetupBuildComplete()
@@ -77,6 +80,9 @@ public class TurnManager : MonoBehaviour
         currentPlayerIndex = setupOrder[setupIndex];
 
         Debug.Log($"次の初期配置：プレイヤー{currentPlayerIndex + 1}");
+
+        // ターンテキストの更新
+        TurnText.Instance.UiUpdate();
     }
 
     private void EndSetupPhase()
@@ -139,6 +145,9 @@ public class TurnManager : MonoBehaviour
 
         // 資源UIをプレイヤーに変化させる
         ResourcesText.Instance.UiUpdate();
+
+        // ターンテキストの更新
+        TurnText.Instance.UiUpdate();
 
         // 次の状態に変更
         ChangeState(TurnState.DiceRoll);
@@ -211,6 +220,14 @@ public class TurnManager : MonoBehaviour
     // 現在のプレイヤーを取得するメソッド
     public Player GetCurrentPlayer()
     {
-        return PlayerManager.Instance.players[currentPlayerIndex];
+        var pm = PlayerManager.Instance;
+
+        if(pm == null || pm.players == null || pm.players.Count == 0)
+            return null;
+
+        if(currentPlayerIndex >= pm.players.Count)
+            return null;
+
+        return pm.players[currentPlayerIndex];
     }
 }

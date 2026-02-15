@@ -53,8 +53,8 @@
     <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\Manager\VictoryManager.cs" />
-    <Compile Include="Assets\Script\BoardGenerator.cs" />
     <Compile Include="Assets\UI\Dise\UiText.cs" />
+    <Compile Include="Assets\UI\Turn\TurnText.cs" />
     <Compile Include="Assets\Script\Map\Tile\DiceNumberText.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
@@ -102,6 +102,7 @@
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
+    <None Include="Assets\UI\Turn\TurnText.uxml" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
