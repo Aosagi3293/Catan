@@ -168,7 +168,7 @@ Transform:
   - {fileID: 682481499}
   - {fileID: 1675894118}
   - {fileID: 1150702808}
-  m_Father: {fileID: 928899585}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &42915055
 MonoBehaviour:
@@ -3340,8 +3340,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 42915054}
+  m_Children: []
   m_Father: {fileID: 1209089178}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &928899586
@@ -7478,5 +7477,6 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 559802688}
+  - {fileID: 42915054}
   - {fileID: 1690487597}
   - {fileID: 1548291733}
