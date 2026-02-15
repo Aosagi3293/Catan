@@ -19,11 +19,11 @@ public class PlayerResourceManager : MonoBehaviour
 
     private void Awake()
     {
-        Inte();
+        Init();
     }
 
     // 指定した資源を追加するメソッド
-    void Inte()
+    void Init()
     {
         // すべての資源を初期化
         foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
@@ -51,7 +51,9 @@ public class PlayerResourceManager : MonoBehaviour
         }
 
         resources[type] += amount;
-    //    Debug.Log($"{type} +{amount} => {resources[type]}");
+
+        // 資源UIを増加させる
+        ResourcesText.Instance.UiUpdate();
     }
 
     // 指定した資源を削除するメソッド
@@ -72,6 +74,10 @@ public class PlayerResourceManager : MonoBehaviour
         }
 
         resources[type] -= amount;
+
+        // 資源UIを減少させる
+        ResourcesText.Instance.UiUpdate();
+
         return true;
     }
 

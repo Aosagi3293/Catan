@@ -35,6 +35,7 @@ public class VictoryManager : MonoBehaviour
         Debug.Log($"ゲーム終了勝者： {player.playerID + 1}");
 
         TurnManager.Instance.gameState = GameState.Result;
+        ResourcesText.Instance.SetVisible(false);
     }
 
 }
