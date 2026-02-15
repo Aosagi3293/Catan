@@ -124,6 +124,10 @@ public class UiText : MonoBehaviour
         diceB.style.display = DisplayStyle.None;
 
         isTotalShowing = true;
+        
+        // 資源配布
+
+        ResourceDistributor.Instance.Distribute(total);
 
         yield return new WaitForSeconds(2f);
         EndDiceUI();
