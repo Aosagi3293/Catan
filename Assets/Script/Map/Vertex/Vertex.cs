@@ -134,6 +134,9 @@ public class Vertex : MonoBehaviour
         // 得点の加算
         owner.victoryPoints += 1;
 
+        // 点数のUI反映
+        VictoryPoints.Instance.UiUpdate();
+
         // 勝利判定
         VictoryManager.Instance.CheckVictory(owner);
 
@@ -171,6 +174,9 @@ public class Vertex : MonoBehaviour
 
         // 点数の加算
         owner.victoryPoints += 1;
+
+        // 点数のUI反映
+        VictoryPoints.Instance.UiUpdate();
 
         // 勝利判定
         VictoryManager.Instance.CheckVictory(owner);

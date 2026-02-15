@@ -4,7 +4,7 @@ using System.Collections.Generic;
 // プレイヤーの管理クラス
 public class PlayerManager : MonoBehaviour
 {
-    public static PlayerManager Instance;   // シングルトンの実装
+    public static PlayerManager Instance {get; private set;}   // シングルトンの実装
 
     [SerializeField] GameObject playerPrefab;
     public List<Player> players = new List<Player>();
