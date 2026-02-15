@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; align-items: stretch; justify-content: flex-end;">
-        <ui:VisualElement tabindex="0" name="ResourcesElement" style="width: 450px; height: 250px; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; align-self: flex-start; justify-content: flex-end; -unity-text-align: upper-left; flex-shrink: 1; flex-direction: column; text-overflow: clip; white-space: normal;">
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1; align-items: stretch; justify-content: flex-end; color: rgb(27, 27, 27); -unity-text-outline-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0);">
+        <ui:VisualElement tabindex="0" name="ResourcesElement" style="width: 450px; height: 200px; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; align-self: flex-start; justify-content: flex-end; -unity-text-align: upper-left; flex-shrink: 1; flex-direction: column; text-overflow: clip; white-space: normal; -unity-text-outline-color: rgb(0, 0, 0); color: rgb(27, 27, 27); background-color: rgba(102, 102, 102, 0.5);">
             <ui:Label text="木材：0" name="Wood" style="font-size: 38px; -unity-font-style: bold; margin-right: 15px;"/>
             <ui:Label text="レンガ：0" name="Brick" style="font-size: 38px; -unity-font-style: bold; margin-right: 15px;"/>
             <ui:Label text="羊：0" name="Sheep" style="font-size: 38px; -unity-font-style: bold; margin-right: 15px;"/>

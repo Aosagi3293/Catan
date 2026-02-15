@@ -138,7 +138,7 @@ public class TurnManager : MonoBehaviour
         Debug.Log($"プレイヤー{currentPlayerIndex + 1}のターン開始");
 
         // 資源UIをプレイヤーに変化させる
-        ResourcesText.Instance.UiUpdate();
+    //    ResourcesText.Instance.UiUpdate();
 
         // 次の状態に変更
         ChangeState(TurnState.DiceRoll);
