@@ -165,9 +165,6 @@ public class TurnManager : MonoBehaviour
 
         // UI起動
         DiceUI.Instance.Open();
-
-        // 資源配布
-        ResourceDistributor.Instance.Distribute(total);
     }
 
     bool isLogShown = false;    // ログ表示用フラグ
@@ -175,6 +172,7 @@ public class TurnManager : MonoBehaviour
     {
         // 行動フェーズの処理
         if(!isLogShown) Debug.Log($"行動フェーズ"); // 一度だけ表示
+
         isLogShown = true;  // ログ表示用フラグを立てる
 
         // 次の状態に変更

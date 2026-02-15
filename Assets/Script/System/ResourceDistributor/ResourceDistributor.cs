@@ -62,7 +62,7 @@ public class ResourceDistributor : MonoBehaviour
         owner.AddResource(type, amount);
 
         Debug.Log(
-            $"{owner.playerName} に " +
+            $"プレイヤー：{owner.playerID} に " +
             $"{type} +{amount}"
         );
     }

@@ -37,6 +37,7 @@ public class ResourcesText : MonoBehaviour
         var uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
 
+        // 背景クリック貫通
         res = root.Q<VisualElement>("VisualElement");
         res.pickingMode = PickingMode.Ignore;
         
@@ -75,10 +76,10 @@ public class ResourcesText : MonoBehaviour
             return;
         }
 
-        Wood.text  = $"木材：{rm.Get(ResourceType.Wood).ToString()}";
+        Wood.text = $"木材：{rm.Get(ResourceType.Wood).ToString()}";
         Brick.text = $"レンガ：{rm.Get(ResourceType.Brick).ToString()}";
         Sheep.text = $"羊：{rm.Get(ResourceType.Sheep).ToString()}";
         Wheat.text = $"小麦：{rm.Get(ResourceType.Wheat).ToString()}";
-        Ore.text   = $"鉱石：{rm.Get(ResourceType.Ore).ToString()}";
+        Ore.text = $"鉱石：{rm.Get(ResourceType.Ore).ToString()}";
     }
 }
