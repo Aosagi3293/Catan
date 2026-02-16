@@ -28,18 +28,17 @@ public class UiText : MonoBehaviour
         diceA.clicked += StopDiceA;
         diceB.clicked += StopDiceB;
 
-        // ボタン非表示
-        diceA.style.display = DisplayStyle.None;
-        diceB.style.display = DisplayStyle.None;
-
-        // テキスト非表示
-        totalLog.style.display = DisplayStyle.None;
+        // 非表示
+        root.style.display = DisplayStyle.None;
     }
 
     public void ResetUI()
     {
         var uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
+
+        // 表示
+        root.style.display = DisplayStyle.Flex;
 
         diceA = root.Q<Button>("DiesALog");
         diceB = root.Q<Button>("DiesBLog");

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum GameState
 {
+    None,
     Start,
     Setup,
     Play,
@@ -29,7 +30,12 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-    // ダイスの結果を記録s
+    public void StartGame()
+    {
+        TurnManager.Instance.StartSetupPhase();
+    }
+
+    // ダイスの結果を記録
     public void DiceResult(int i, int dies)
     {
         if(i == 0) diesAResult = dies;

@@ -8,6 +8,8 @@ public class VictoryPoints : MonoBehaviour
 
     private Label[] labels;
 
+    private VisualElement root;
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -22,12 +24,13 @@ public class VictoryPoints : MonoBehaviour
     private void Start()
     {
         InitializeUI();
-        UiUpdate();
     }
 
     private void InitializeUI()
     {
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        root = GetComponent<UIDocument>().rootVisualElement;
+
+        Hide();
 
         // 背景クリック貫通
         var bg = root.Q<VisualElement>("VisualElement");
@@ -42,6 +45,8 @@ public class VictoryPoints : MonoBehaviour
 
     public void UiUpdate()
     {
+        Show();
+
         List<Player> players = PlayerManager.Instance.players;
 
         if(players == null || players.Count == 0)
@@ -54,5 +59,17 @@ public class VictoryPoints : MonoBehaviour
         {
             labels[i].text = $"プレイヤー{i+1}：{players[i].victoryPoints}";
         }
+    }
+
+    // 表示
+    public void Show()
+    {
+        root.style.display = DisplayStyle.Flex;
+    }
+
+    // 非表示
+    public void Hide()
+    {
+        root.style.display = DisplayStyle.None;
     }
 }

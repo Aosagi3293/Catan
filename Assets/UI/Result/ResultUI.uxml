@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Root" style="flex-grow: 1;">
+        <ui:VisualElement name="Background" style="flex-grow: 1; -unity-text-align: middle-center; align-items: center; justify-content: center; align-self: auto; align-content: auto; background-image: resource(&quot;ResultBug_3&quot;);">
+            <ui:Label text="勝者：" name="WinnerText" style="width: 800px; height: 100px; font-size: 72px; -unity-font-style: bold; margin-bottom: 30px; margin-top: 4px;"/>
+            <ui:Button text="Button" name="HomeButton" style="color: rgba(27, 27, 27, 0); background-color: rgba(188, 188, 188, 0); background-image: resource(&quot;Home02&quot;); width: 400px; height: 100px; margin-top: 20px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
