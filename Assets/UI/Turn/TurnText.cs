@@ -6,7 +6,6 @@ public class TurnText : MonoBehaviour
     // シングルトンの実装
     public static TurnText Instance {get; private set;}
 
-    VisualElement res;
     Label turnText;
 
     private void Awake()
