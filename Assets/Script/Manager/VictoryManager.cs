@@ -36,6 +36,15 @@ public class VictoryManager : MonoBehaviour
 
         TurnManager.Instance.gameState = GameState.Result;
         ResourcesText.Instance.SetVisible(false);
+
+        // リザルト表示
+        ResultUI.Instance.Show(player);
+        
+        // ターンテキスト非表示
+        TurnText.Instance.Hide();
+
+        // 得点テキスト非表示
+        VictoryPoints.Instance.Hide();
     }
 
 }

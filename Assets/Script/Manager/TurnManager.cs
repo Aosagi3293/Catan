@@ -49,11 +49,9 @@ public class TurnManager : MonoBehaviour
     private void Start()
     {
         ChangeState(TurnState.None);
-
-        StartSetupPhase();
     }
 
-    private void StartSetupPhase()
+    public void StartSetupPhase()
     {
         gameState = GameState.Setup;
         setupIndex = 0;
@@ -103,7 +101,8 @@ public class TurnManager : MonoBehaviour
 
     void UpdateTurn()
     {
-        if(gameState != GameState.Play) 
+        if (gameState == GameState.Start) return;
+        if (gameState != GameState.Play && gameState != GameState.Setup)
         {
             currentState = TurnState.None;
             return;

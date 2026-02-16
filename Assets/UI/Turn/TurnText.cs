@@ -8,6 +8,8 @@ public class TurnText : MonoBehaviour
 
     Label turnText;
 
+    private VisualElement root;
+
     private void Awake()
     {
         // If文でInstanceがnullでない、かつInstanceが自分自身でない場合はインスタンスを破壊する
@@ -24,19 +26,22 @@ public class TurnText : MonoBehaviour
     private void Start()
     {
         InitializeUI();
-        UiUpdate();
     }
 
     private void InitializeUI()
     {
         var uiDocument = GetComponent<UIDocument>();
-        var root = uiDocument.rootVisualElement;
+        root = uiDocument.rootVisualElement;
+
+        Hide();
 
         turnText = root.Q<Label>("TurnText");
     }
 
     public void UiUpdate()
     {
+        Show();
+
         Player player = TurnManager.Instance.GetCurrentPlayer();
 
         if(player == null)
@@ -52,5 +57,17 @@ public class TurnText : MonoBehaviour
         }
 
         turnText.text = $"ターン：Player{player.playerID + 1}";
+    }
+
+    // 表示
+    public void Show()
+    {
+        root.style.display = DisplayStyle.Flex;
+    }
+
+    // 非表示
+    public void Hide()
+    {
+        root.style.display = DisplayStyle.None;
     }
 }
