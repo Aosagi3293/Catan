@@ -74,6 +74,8 @@ public class UiText : MonoBehaviour
 
     void StopDiceA()
     {
+        SoundManager.Instance.PlayClickAudio();
+
         if(isAStopped) return;
 
         isAStopped = true;
@@ -86,6 +88,8 @@ public class UiText : MonoBehaviour
 
     void StopDiceB()
     {
+        SoundManager.Instance.PlayClickAudio();
+        
         if(isBStopped) return;
 
         isBStopped = true;
@@ -102,6 +106,9 @@ public class UiText : MonoBehaviour
         if(isAStopped && isBStopped)
         {
             isRolling = false;
+
+            SoundManager.Instance.StopRouletteAudio();
+
             StartCoroutine(ShowTotalAfterDelay());
         }
     }

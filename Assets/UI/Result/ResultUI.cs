@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ResultUI : MonoBehaviour
 {
@@ -43,10 +44,19 @@ public class ResultUI : MonoBehaviour
 
     private void OnHomeClicked()
     {
+        SoundManager.Instance.PlayClickAudio();
+
         StartUI.Instance.Show();
         Hide();
 
         // 仮置きシーンリセット
+        StartCoroutine(ResetScene());
+    }
+
+    private IEnumerator ResetScene()
+    {
+        yield return new WaitForSeconds(0.3f);
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

@@ -36,6 +36,8 @@ public class StartUI : MonoBehaviour
 
     void OnStartClicked()
     {
+        SoundManager.Instance.PlayClickAudio();
+
         Hide();
 
         // ゲーム開始

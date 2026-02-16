@@ -6,7 +6,7 @@ public class SeaWave : MonoBehaviour
     Vector2 offset;
 
     [SerializeField] float speedX = 0.02f;
-    [SerializeField] float speedY = 0.0;
+    [SerializeField] float speedY = 0.0f;
 
     void Start()
     {

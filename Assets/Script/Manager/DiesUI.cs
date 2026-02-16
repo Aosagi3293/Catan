@@ -22,6 +22,8 @@ public class DiceUI : MonoBehaviour
         gameObject.SetActive(true);
 
         GetComponentInChildren<UiText>().ResetUI();
+
+        SoundManager.Instance.PlayRouletteAudio();
     }
 
     public void Close()
