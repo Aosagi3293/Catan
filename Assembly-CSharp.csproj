@@ -51,13 +51,12 @@
     <Compile Include="Assets\Script\Manager\MapTileManager.cs" />
     <Compile Include="Assets\Script\Manager\PlayerManager.cs" />
     <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
-    <Compile Include="Assets\UI\Result\ResultUI.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\Manager\VictoryManager.cs" />
-    <Compile Include="Assets\UI\Dise\UiText.cs" />
-    <Compile Include="Assets\UI\Turn\TurnText.cs" />
     <Compile Include="Assets\Script\Map\Tile\DiceNumberText.cs" />
+    <Compile Include="Assets\Script\UI\UiText.cs" />
     <Compile Include="Assets\Script\Manager\TurnManager.cs" />
+    <Compile Include="Assets\Script\UI\TurnText.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Script\Manager\GameManager.cs" />
     <Compile Include="Assets\Script\Manager\SoundManager.cs" />
@@ -70,14 +69,15 @@
     <Compile Include="Assets\Script\Map\Vertex\Vertex.cs" />
     <Compile Include="Assets\Script\Map\Tile\HexTile.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
+    <Compile Include="Assets\Script\UI\VictoryPoints.cs" />
     <Compile Include="Assets\Script\Map\Edge\EdgeView.cs" />
+    <Compile Include="Assets\Script\UI\ResourcesText.cs" />
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
-    <Compile Include="Assets\UI\Resources\ResourcesText.cs" />
-    <Compile Include="Assets\UI\VictoryPoints\VictoryPoints.cs" />
+    <Compile Include="Assets\Script\UI\ResultUI.cs" />
+    <Compile Include="Assets\Script\UI\StartButton.cs" />
     <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />
     <Compile Include="Assets\Script\System\ResourceDistributor\ResourceDistributor.cs" />
-    <Compile Include="Assets\UI\Start\StartButton.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\UI\Resources\Resources.uxml" />
@@ -88,6 +88,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\UI\Dise\TextLog.uxml" />
+    <None Include="Assets\UI\BottomPanel\Inventory.uxml" />
     <None Include="Assets\UI\Start\StartButton.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\UI\VictoryPoints\VictoryPoints.uxml" />
@@ -101,8 +102,10 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
+    <None Include="Assets\UI\LeftPanel\LeftButtons.uxml" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\UI\RightPanel\DetailInfo.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
