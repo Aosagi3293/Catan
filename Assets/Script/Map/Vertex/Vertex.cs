@@ -42,34 +42,8 @@ public class Vertex : MonoBehaviour
             return;
         }
 
-        if(buildingType == BuildingType.Settlement)
-        {
-            // 頂点に何か建築されているならアップグレード処理
-            if(!CanUpgrade(current)) return;
-            if (BuildCostManager.Instance.PayCost(current, BuildType.City))
-            {
-                UpgradeToCity();
-                Debug.Log("都市にアップグレード");
-            }
-            else
-            {
-                Debug.Log("資源不足でアップグレード不可");
-            }
-        }
-        else
-        {
-            // 頂点に何も建築されていないなら家の建築処理
-            if (!CanBuild(current)) return;
-            if (BuildCostManager.Instance.PayCost(current, BuildType.House))
-            {
-                BuildSettlement();
-                Debug.Log("家を建設");
-            }
-            else
-            {
-                Debug.Log("資源不足で建設不可");
-            }
-        }
+        // 通常ゲームはGameManagerへ
+        GameManager.Instance.OnVertexClicked(this);
     }
 
     // 建築可能判定
@@ -111,7 +85,7 @@ public class Vertex : MonoBehaviour
     }
 
     // 家建築
-    private void BuildSettlement()
+    public void BuildSettlement()
     {
         isOccupied = true;
         buildingType = BuildingType.Settlement;

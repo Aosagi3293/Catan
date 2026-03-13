@@ -61,6 +61,7 @@
     <Compile Include="Assets\Script\Manager\GameManager.cs" />
     <Compile Include="Assets\Script\Manager\SoundManager.cs" />
     <Compile Include="Assets\Script\Map\Edge\Edge.cs" />
+    <Compile Include="Assets\Script\Map\Edge\EdgeBuilder.cs" />
     <Compile Include="Assets\Script\Map\Sea\SeaWave.cs" />
     <Compile Include="Assets\Script\Manager\BuildCostManager.cs" />
     <Compile Include="Assets\Script\Player\Player.cs" />

@@ -18,8 +18,8 @@ public class Edge
         if(hasRoad) return false;
 
         // 頂点a又は頂点bに他のプレイヤーの建築があれば建不可
-        if(a.owner != p && a.owner != null || 
-            b.owner != p && b.owner != null) return false;
+        if(a.owner != null && a.owner != p || 
+            b.owner != null && b.owner != p) return false;
 
         // 頂点a又は頂点bに自身の建物があるのなら建設可能
         if(a.owner == p || b.owner == p) return true;
