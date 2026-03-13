@@ -9,6 +9,14 @@ public enum GameState
     Result
 }
 
+public enum BuildMode
+{
+    None,
+    Road,
+    Settlement,
+    City
+}
+
 public class GameManager : MonoBehaviour
 {
     // シングルトンの実装
@@ -16,6 +24,8 @@ public class GameManager : MonoBehaviour
 
     public int diesAResult;
     public int diesBResult;
+
+    public BuildMode currentBuildMode = BuildMode.None;
 
     private void Awake()
     {
@@ -30,6 +40,12 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    // ここは仮置き
+    private void Start()
+    {
+        currentBuildMode = BuildMode.Settlement;
+    }
+
     public void StartGame()
     {
         TurnManager.Instance.StartSetupPhase();
@@ -40,5 +56,39 @@ public class GameManager : MonoBehaviour
     {
         if(i == 0) diesAResult = dies;
         else diesBResult = dies;
+    }
+
+    public void OnVertexClicked(Vertex vertex)
+    {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        if(currentBuildMode == BuildMode.Settlement)
+        {
+            if(vertex.CanBuild(current))
+            {
+                vertex.BuildSettlement();
+            }
+        }
+
+        if(currentBuildMode == BuildMode.City)
+        {
+            if(vertex.CanUpgrade(current))
+            {
+                vertex.UpgradeToCity();
+            }
+        }
+    }
+
+    public void OnEdgeClicked(Edge edge, Transform edgeTransform)
+    {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        if(currentBuildMode == BuildMode.Road)
+        {
+            if(edge.CanBuildRoad(current))
+            {
+                EdgeBuilder.Build(edge, current, edgeTransform);
+            }
+        }
     }
 }

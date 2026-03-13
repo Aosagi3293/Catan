@@ -1,0 +1,19 @@
+using UnityEngine;
+
+public static class EdgeBuilder
+{
+    public static void Build(Edge edge, Player p, Transform edgeTransform)
+    {
+        edge.hasRoad = true;
+        edge.owner = p;
+
+        GameObject road = Object.Instantiate(
+            PrefabManager.Instance.roadPrefab,
+            edgeTransform.position,
+            edgeTransform.rotation,
+            edgeTransform
+        );
+
+        road.GetComponent<Renderer>().material.color = p.playerColor;
+    }
+}
