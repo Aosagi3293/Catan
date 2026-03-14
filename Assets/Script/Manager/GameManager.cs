@@ -40,12 +40,6 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-    // ここは仮置き
-    private void Start()
-    {
-        currentBuildMode = BuildMode.Settlement;
-    }
-
     public void StartGame()
     {
         TurnManager.Instance.StartSetupPhase();
@@ -58,10 +52,33 @@ public class GameManager : MonoBehaviour
         else diesBResult = dies;
     }
 
+    // ビルドモードを街道に設定
+    public void SetBuildModeRoad()
+    {
+        currentBuildMode = BuildMode.Road;
+        Debug.Log($"建築モード：{currentBuildMode}");
+    }
+
+    // ビルドモードを開拓地に設定
+    public void SetBuildModeSettlement()
+    {
+        currentBuildMode = BuildMode.Settlement;
+        Debug.Log($"建築モード：{currentBuildMode}");
+    }
+
+    // ビルドモードを都市に設定
+    public void SetBuildModeCity()
+    {
+        currentBuildMode = BuildMode.City;
+        Debug.Log($"建築モード：{currentBuildMode}");
+    }
+
+    // 頂点がクリックされた際,現在のビルドモードに応じて、頂点に建物を建てるか、都市にアップグレードするかを判断する
     public void OnVertexClicked(Vertex vertex)
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
+        // 現在のビルドモードがSettlementの場合、頂点に開拓地を建てる
         if(currentBuildMode == BuildMode.Settlement)
         {
             if(vertex.CanBuild(current))
@@ -70,6 +87,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        // 現在のビルドモードがCityの場合、頂点に建てられた建物を都市にアップグレードする
         if(currentBuildMode == BuildMode.City)
         {
             if(vertex.CanUpgrade(current))
@@ -79,10 +97,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // 辺がクリックされた際、現在のビルドモードに応じて、辺に道路を建てるかを判断する
     public void OnEdgeClicked(Edge edge, Transform edgeTransform)
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
+        // 現在のビルドモードがRoadの場合、辺に道路を建てる
         if(currentBuildMode == BuildMode.Road)
         {
             if(edge.CanBuildRoad(current))
