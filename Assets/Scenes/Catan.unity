@@ -264,7 +264,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &108549726
 Transform:
   m_ObjectHideFlags: 0
@@ -442,13 +442,14 @@ GameObject:
   m_Component:
   - component: {fileID: 201974814}
   - component: {fileID: 201974815}
+  - component: {fileID: 201974816}
   m_Layer: 0
   m_Name: LeftButoons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &201974814
 Transform:
   m_ObjectHideFlags: 0
@@ -487,6 +488,19 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &201974816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201974813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fafaa5c6081a11d4c86c79e0b1269469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeftButtonsPanel
+  rightPanelManager: {fileID: 969576159}
 --- !u!1 &213269392
 GameObject:
   m_ObjectHideFlags: 0
@@ -1263,7 +1277,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &945594138
 Transform:
   m_ObjectHideFlags: 0
@@ -1324,6 +1338,7 @@ GameObject:
   m_Component:
   - component: {fileID: 969576156}
   - component: {fileID: 969576157}
+  - component: {fileID: 969576159}
   - component: {fileID: 969576158}
   m_Layer: 0
   m_Name: RightDetailInfo
@@ -1382,6 +1397,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a853848a04839146ae87f67077aede9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildPanelController
+--- !u!114 &969576159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969576155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a77d550c49a483b4aae47dd0a071b733, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RightPanelManager
 --- !u!1 &1004475841
 GameObject:
   m_ObjectHideFlags: 0
