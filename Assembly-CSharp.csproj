@@ -53,6 +53,7 @@
     <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\Manager\VictoryManager.cs" />
+    <Compile Include="Assets\Script\UI\RightPanelManager.cs" />
     <Compile Include="Assets\Script\UI\BuildPanelController.cs" />
     <Compile Include="Assets\Script\Map\Tile\DiceNumberText.cs" />
     <Compile Include="Assets\Script\UI\UiText.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
     <Compile Include="Assets\Script\UI\ResultUI.cs" />
+    <Compile Include="Assets\Script\UI\LeftButtonsPanel.cs" />
     <Compile Include="Assets\Script\UI\StartButton.cs" />
     <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />
     <Compile Include="Assets\Script\System\ResourceDistributor\ResourceDistributor.cs" />
