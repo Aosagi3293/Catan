@@ -109,7 +109,7 @@ public class Vertex : MonoBehaviour
         owner.victoryPoints += 1;
 
         // 点数のUI反映
-        VictoryPoints.Instance.UiUpdate();
+        PlayersInfo.Instance.UiUpdate();
 
         // 勝利判定
         VictoryManager.Instance.CheckVictory(owner);
@@ -150,7 +150,7 @@ public class Vertex : MonoBehaviour
         owner.victoryPoints += 1;
 
         // 点数のUI反映
-        VictoryPoints.Instance.UiUpdate();
+        PlayersInfo.Instance.UiUpdate();
 
         // 勝利判定
         VictoryManager.Instance.CheckVictory(owner);
