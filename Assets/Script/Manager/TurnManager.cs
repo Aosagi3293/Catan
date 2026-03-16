@@ -61,7 +61,7 @@ public class TurnManager : MonoBehaviour
         Debug.Log($"初期配置：プレイヤー{currentPlayerIndex + 1}");
 
         // ターンテキストの更新
-        TurnText.Instance.UiUpdate();
+        PlayersInfo.Instance.HighlightPlayer();
     }
 
     public void OnSetupBuildComplete()
@@ -80,7 +80,7 @@ public class TurnManager : MonoBehaviour
         Debug.Log($"次の初期配置：プレイヤー{currentPlayerIndex + 1}");
 
         // ターンテキストの更新
-        TurnText.Instance.UiUpdate();
+        PlayersInfo.Instance.HighlightPlayer();
     }
 
     private void EndSetupPhase()
@@ -146,7 +146,7 @@ public class TurnManager : MonoBehaviour
         ResourcesText.Instance.UiUpdate();
 
         // ターンテキストの更新
-        TurnText.Instance.UiUpdate();
+        PlayersInfo.Instance.HighlightPlayer();
 
         // 次の状態に変更
         ChangeState(TurnState.DiceRoll);

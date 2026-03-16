@@ -72,12 +72,12 @@
     <Compile Include="Assets\Script\Map\Vertex\Vertex.cs" />
     <Compile Include="Assets\Script\Map\Tile\HexTile.cs" />
     <Compile Include="Assets\Script\Player\PlayerResourceManager.cs" />
-    <Compile Include="Assets\Script\UI\VictoryPoints.cs" />
     <Compile Include="Assets\Script\Map\Edge\EdgeView.cs" />
     <Compile Include="Assets\Script\UI\ResourcesText.cs" />
     <Compile Include="Assets\Script\Map\BoardBuilder.cs" />
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
     <Compile Include="Assets\Script\UI\ResultUI.cs" />
+    <Compile Include="Assets\Script\UI\PlayersInfo.cs" />
     <Compile Include="Assets\Script\UI\LeftButtonsPanel.cs" />
     <Compile Include="Assets\Script\UI\StartButton.cs" />
     <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />
@@ -95,7 +95,6 @@
     <None Include="Assets\UI\BottomPanel\Inventory.uxml" />
     <None Include="Assets\UI\Start\StartButton.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
-    <None Include="Assets\UI\VictoryPoints\VictoryPoints.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\UI\Result\ResultUI.uxml" />
@@ -115,7 +114,6 @@
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
-    <None Include="Assets\UI\Turn\TurnText.uxml" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

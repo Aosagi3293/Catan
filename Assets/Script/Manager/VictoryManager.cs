@@ -39,12 +39,6 @@ public class VictoryManager : MonoBehaviour
 
         // リザルト表示
         ResultUI.Instance.Show(player);
-        
-        // ターンテキスト非表示
-        TurnText.Instance.Hide();
-
-        // 得点テキスト非表示
-        VictoryPoints.Instance.Hide();
     }
 
 }
