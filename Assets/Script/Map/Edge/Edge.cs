@@ -11,6 +11,8 @@ public class Edge
 
     public Vector3 Center => (a.transform.position + b.transform.position) / 2f;
 
+    public EdgeView view; // EdgeViewへの参照
+
     // 道の建設条件チェック
     public bool CanBuildRoad(Player p)
     {

@@ -57,6 +57,9 @@ public class GameManager : MonoBehaviour
     {
         currentBuildMode = BuildMode.Road;
         Debug.Log($"建築モード：{currentBuildMode}");
+
+        // 道の建築可能な辺をハイライト表示
+        UpdateHighlight();
     }
 
     // ビルドモードを開拓地に設定
@@ -64,6 +67,9 @@ public class GameManager : MonoBehaviour
     {
         currentBuildMode = BuildMode.Settlement;
         Debug.Log($"建築モード：{currentBuildMode}");
+
+        // 開拓地の建築可能な頂点をハイライト表示
+        UpdateHighlight();
     }
 
     // ビルドモードを都市に設定
@@ -110,5 +116,119 @@ public class GameManager : MonoBehaviour
                 EdgeBuilder.Build(edge, current, edgeTransform);
             }
         }
+    }
+
+    public void ResetAllHighlights()
+    {
+        foreach(var v in BoardBuilder.Instance.vertices)
+        {
+            // 頂点リセット
+            v.ResetHighlight();
+            v.Show();
+        }
+
+        foreach(var e in BoardBuilder.Instance.edges)
+        {
+            e.view.ResetHighlight();
+            e.view.Show();
+        }
+    }
+
+    public void UpdateHighlight()
+    {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        // 完全リセット（色・点滅など）
+        ResetAllHighlights();
+
+        // 初期配置フェーズ
+        if(TurnManager.Instance.isSetupPhase)
+        {
+            if(TurnManager.Instance.isWaitingRoad)
+            {
+                // 頂点は非表示
+                foreach(var v in BoardBuilder.Instance.vertices)
+                    v.Hide();
+
+                // 道のみ表示
+                foreach(var edge in BoardBuilder.Instance.edges)
+                {
+                    bool canBuild = edge.CanBuildRoad(current);
+                    edge.view.EdgeHighlight(canBuild);
+                }
+            }
+            else
+            {
+                // 辺は非表示
+                foreach(var e in BoardBuilder.Instance.edges)
+                    e.view.Hide();
+
+                // 家のみ表示
+                foreach(var vertex in BoardBuilder.Instance.vertices)
+                {
+                    bool canBuild = vertex.CanBuild(current);
+                    vertex.VertexHighlight(canBuild);
+                }
+            }
+
+            return;
+        }
+
+        // 通常フェーズ
+        switch(currentBuildMode)
+        {
+            case BuildMode.Settlement:
+
+                // 辺は非表示
+                foreach(var e in BoardBuilder.Instance.edges)
+                    e.view.Hide();
+
+                foreach(var vertex in BoardBuilder.Instance.vertices)
+                {
+                    bool canBuild = vertex.CanBuild(current);
+                    vertex.VertexHighlight(canBuild);
+                }
+                break;
+
+            case BuildMode.Road:
+
+                // 頂点は非表示
+                foreach(var v in BoardBuilder.Instance.vertices)
+                    v.Hide();
+
+                foreach(var edge in BoardBuilder.Instance.edges)
+                {
+                    bool canBuild = edge.CanBuildRoad(current);
+                    edge.view.EdgeHighlight(canBuild);
+                }
+                break;
+
+            case BuildMode.City:
+
+                // 辺は非表示
+                foreach(var e in BoardBuilder.Instance.edges)
+                    e.view.Hide();
+                    foreach(var vertex in BoardBuilder.Instance.vertices)
+                {
+                    bool canBuild = vertex.CanUpgrade(current);
+                    vertex.VertexHighlight(canBuild);
+                }
+                break;
+
+            case BuildMode.None:
+
+                // 全表示（ターン開始時など）
+                ShowAll();
+                break;
+        }
+    }
+
+    public void ShowAll()
+    {
+        foreach(var v in BoardBuilder.Instance.vertices)
+            v.ResetHighlight();
+
+        foreach(var e in BoardBuilder.Instance.edges)
+            e.view.ResetHighlight();
     }
 }

@@ -20,6 +20,8 @@ public class TurnManager : MonoBehaviour
     public GameState gameState = GameState.Start;
 
     public bool isSetupPhase => gameState == GameState.Setup;
+
+    public bool isWaitingRoad = false;
     
     bool isDiceRolled = false;
 
@@ -58,10 +60,14 @@ public class TurnManager : MonoBehaviour
 
         currentPlayerIndex = setupOrder[setupIndex];
 
+        isWaitingRoad = false;
+
         Debug.Log($"初期配置：プレイヤー{currentPlayerIndex + 1}");
 
         // ターンテキストの更新
         PlayersInfo.Instance.HighlightPlayer();
+
+        GameManager.Instance.UpdateHighlight();
     }
 
     public void OnSetupBuildComplete()
@@ -77,10 +83,14 @@ public class TurnManager : MonoBehaviour
 
         currentPlayerIndex = setupOrder[setupIndex];
 
+        isWaitingRoad = false;
+
         Debug.Log($"次の初期配置：プレイヤー{currentPlayerIndex + 1}");
 
         // ターンテキストの更新
         PlayersInfo.Instance.HighlightPlayer();
+
+        GameManager.Instance.UpdateHighlight();
     }
 
     private void EndSetupPhase()
@@ -147,6 +157,10 @@ public class TurnManager : MonoBehaviour
 
         // ターンテキストの更新
         PlayersInfo.Instance.HighlightPlayer();
+
+        GameManager.Instance.ResetAllHighlights();
+
+        GameManager.Instance.UpdateHighlight();
 
         // 次の状態に変更
         ChangeState(TurnState.DiceRoll);

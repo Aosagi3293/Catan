@@ -15,5 +15,13 @@ public static class EdgeBuilder
         );
 
         road.GetComponent<Renderer>().material.color = p.playerColor;
+
+        if(TurnManager.Instance.isSetupPhase)
+        {
+            TurnManager.Instance.isWaitingRoad = false;
+            TurnManager.Instance.OnSetupBuildComplete();
+        }
+        
+        GameManager.Instance.UpdateHighlight();
     }
 }
