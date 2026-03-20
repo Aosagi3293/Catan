@@ -49,9 +49,7 @@ public class EdgeView : MonoBehaviour
 
     public void ResetHighlight()
     {
-        Color color = renderer.material.color;
-        color.a = 1f;
-        renderer.material.color = color;
+        Show();
     }
 
     // ハイライト表示

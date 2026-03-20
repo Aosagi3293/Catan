@@ -16,6 +16,16 @@ public class Edge
     // 道の建設条件チェック
     public bool CanBuildRoad(Player p)
     {
+        // 初期配置中は最後に置かれた開拓地の隣接辺にのみ建築が可能
+        if(TurnManager.Instance.isSetupPhase)
+        {
+            var last = TurnManager.Instance.lastPlacedSettlement;
+
+            if(last == null) return false;
+
+            if(last != a && last != b) return false;
+        }
+
         // 既に道があるなら建築不可
         if(hasRoad) return false;
 

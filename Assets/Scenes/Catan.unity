@@ -1469,6 +1469,11 @@ MonoBehaviour:
   playerPrefab: {fileID: 4586513754967224147, guid: 035c3421f04273d4fa3e5e296f33249e, type: 3}
   players: []
   playerCount: 4
+  playerColor:
+  - {fileID: 2100000, guid: 782ac8ef01b338f47b2480ebfcd08d10, type: 2}
+  - {fileID: 2100000, guid: c148403e3e0b8a44d897be6cef0c811b, type: 2}
+  - {fileID: 2100000, guid: 27e0440a81d79634aa66d03e0e0ece41, type: 2}
+  - {fileID: 2100000, guid: 91cb1fbfe9f0c6444abb5e7aded2ea0d, type: 2}
 --- !u!1 &1209089177
 GameObject:
   m_ObjectHideFlags: 0
@@ -2008,6 +2013,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   gameState: 0
+  isWaitingRoad: 0
+  lastPlacedSettlement: {fileID: 0}
   currentPlayerIndex: 0
 --- !u!1 &1979896570
 GameObject:
