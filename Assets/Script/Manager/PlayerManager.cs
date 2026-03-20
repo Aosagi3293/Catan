@@ -11,6 +11,8 @@ public class PlayerManager : MonoBehaviour
 
     public int playerCount = 4;  // プレイヤーの最大数
 
+    [SerializeField] private Material[] playerColor = new Material[4];
+
     // シングルトンの実装
     private void Awake()
     {
@@ -35,10 +37,10 @@ public class PlayerManager : MonoBehaviour
             // プレイヤーカラーの設定
             switch(i)
             {
-                case 0: p.playerColor = Color.red; break;
-                case 1: p.playerColor = Color.blue; break;
-                case 2: p.playerColor = Color.yellow; break;
-                case 3: p.playerColor = Color.green; break;
+                case 0: p.playerColor = playerColor[0]; break;
+                case 1: p.playerColor = playerColor[1]; break;
+                case 2: p.playerColor = playerColor[2]; break;
+                case 3: p.playerColor = playerColor[3]; break;
             }
 
             players.Add(p); // プレイヤーのリストに追加

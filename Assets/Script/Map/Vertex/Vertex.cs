@@ -25,6 +25,11 @@ public class Vertex : MonoBehaviour
 
     private GameObject currentBuilding; // 現在建っている建物のGameObjectへの参照
 
+    private bool isCityHighlight = false;   // 都市のハイライト状態
+
+    private Color originalColor; // オリジナルカラーを保存する変数
+    private Color playerColor; // プレイヤーカラーを保存する変数
+
     void Start()
     {
         renderer = GetComponent<Renderer>();
@@ -81,6 +86,7 @@ public class Vertex : MonoBehaviour
         return true;
     }
 
+    // アップグレード可能判定
     private bool HasOwnRoad(Player p)
     {
         // この地点に集まっている「道」を1本ずつ取り出す
@@ -112,10 +118,13 @@ public class Vertex : MonoBehaviour
         GameObject house = 
             Instantiate(PrefabManager.Instance.housePrefab, transform.position, Quaternion.identity);
 
-        house.GetComponent<Renderer>().material.color = owner.playerColor;
+        house.GetComponent<Renderer>().material = owner.playerColor;
 
         // 現在建っている建物を更新
         currentBuilding = house;
+
+        // 立てた配置をターンマネージャーに記録
+        TurnManager.Instance.lastPlacedSettlement = this;
 
         // 得点の加算
         owner.victoryPoints += 1;
@@ -158,7 +167,7 @@ public class Vertex : MonoBehaviour
             Instantiate(PrefabManager.Instance.cityPrefab, transform.position, Quaternion.identity);
 
         // 街の色をプレイヤーカラーに設定
-        city.GetComponent<Renderer>().material.color = owner.playerColor;
+        city.GetComponent<Renderer>().material = owner.playerColor;
 
         // 現在建っている建物を更新
         currentBuilding = city;
@@ -173,21 +182,8 @@ public class Vertex : MonoBehaviour
         VictoryManager.Instance.CheckVictory(owner);
     }
 
+    // 頂点と建物を表示する
     public void Show()
-    {
-        Color color = renderer.material.color;
-        color.a = 1f;
-        renderer.material.color = color;
-    }
-
-    public void Hide()
-    {
-        Color color = renderer.material.color;
-        color.a = 0f;
-        renderer.material.color = color;
-    }
-
-    public void ResetHighlight()
     {
         Color color = renderer.material.color;
         color.a = 1f;
@@ -196,40 +192,73 @@ public class Vertex : MonoBehaviour
         // 建物がある場合は色を戻す
         if(currentBuilding != null)
         {
-            currentBuilding.GetComponent<Renderer>().material.color = owner.playerColor;
+            currentBuilding.GetComponent<Renderer>().material = owner.playerColor;
+        }
+    }
+
+    // 頂点と建物を半透明にする
+    public void Hide()
+    {
+        Color color = renderer.material.color;
+        color.a = 0f;
+        renderer.material.color = color;
+    }
+
+    // ハイライトリセット
+    public void ResetHighlight()
+    {
+        Show();
+
+        if(GameManager.Instance.currentBuildMode != BuildMode.City && currentBuilding != null)
+        {
+            // 都市のハイライト状態もリセット
+            isCityHighlight = false;
+
+            originalColor = currentBuilding.GetComponent<Renderer>().material.color;
+
+            Renderer r = currentBuilding.GetComponent<Renderer>();
+            Color color = originalColor; // オリジナルの色に戻す
+
+            r.material.color = color;
         }
     }
 
     // ハイライト表示
     public void VertexHighlight(bool canBuild)
     {
-        if(buildingType == BuildingType.None)
+        // 頂点だけ光らせる
+        Color color = renderer.material.color;
+        color.a = canBuild ? 1f : 0.2f;
+        renderer.material.color = color;
+
+        // 建築モードが都市で建築可能なら建物を光らせる
+        if(GameManager.Instance.currentBuildMode == BuildMode.City && canBuild)
         {
-            // 頂点だけ光らせる
-            Color color = renderer.material.color;
-            color.a = canBuild ? 1f : 0.2f;
-            renderer.material.color = color;
-        }
-        else
-        {
-            // 建物を光らせる
-            HighlightBuilding(canBuild);
+            HighlightBuilding();
         }
     }
 
-    void HighlightBuilding(bool canBuild)
+    // 都市のハイライト開始
+    void HighlightBuilding()
     {
         if(currentBuilding == null) return;
 
-        Renderer r = currentBuilding.GetComponent<Renderer>();
+        originalColor = currentBuilding.GetComponent<Renderer>().material.color;
+        playerColor = originalColor; // 保存しておいた色をベースにする
 
-        if(canBuild)
+        isCityHighlight = true;
+    }
+
+    // 都市のハイライトを更新
+    private void Update()
+    {
+        if (isCityHighlight && currentBuilding != null)
         {
-            r.material.color = Color.yellow;
-        }
-        else
-        {
-            r.material.color = owner.playerColor;
+            Renderer r = currentBuilding.GetComponent<Renderer>();
+
+            playerColor = Color.Lerp(Color.white, originalColor, Mathf.PingPong(Time.time, 0.6f) + 0.4f);
+            
+            r.material.color = playerColor;
         }
     }
 }

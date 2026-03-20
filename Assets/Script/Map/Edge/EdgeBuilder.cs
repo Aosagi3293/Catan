@@ -14,11 +14,12 @@ public static class EdgeBuilder
             edgeTransform
         );
 
-        road.GetComponent<Renderer>().material.color = p.playerColor;
+        road.GetComponent<Renderer>().material = p.playerColor;
 
         if(TurnManager.Instance.isSetupPhase)
         {
             TurnManager.Instance.isWaitingRoad = false;
+            TurnManager.Instance.lastPlacedSettlement = null;
             TurnManager.Instance.OnSetupBuildComplete();
         }
         

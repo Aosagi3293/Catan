@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     public PlayerResourceManager resource;  // プレイヤーの資源管理クラス
 
     public string playerName;
-    public Color playerColor;
+    public Material playerColor;
     public int victoryPoints = 0;
 
     public int settlementCount = 0;

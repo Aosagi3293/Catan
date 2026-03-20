@@ -22,6 +22,8 @@ public class TurnManager : MonoBehaviour
     public bool isSetupPhase => gameState == GameState.Setup;
 
     public bool isWaitingRoad = false;
+
+    public Vertex lastPlacedSettlement;
     
     bool isDiceRolled = false;
 
@@ -158,8 +160,11 @@ public class TurnManager : MonoBehaviour
         // ターンテキストの更新
         PlayersInfo.Instance.HighlightPlayer();
 
+        // 次のプレイヤーの建築可能な場所のハイライトへ更新
         GameManager.Instance.ResetAllHighlights();
 
+        // 次のプレイヤーの建築可能な場所をハイライト表示
+        GameManager.Instance.currentBuildMode = BuildMode.None;
         GameManager.Instance.UpdateHighlight();
 
         // 次の状態に変更

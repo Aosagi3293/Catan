@@ -77,6 +77,9 @@ public class GameManager : MonoBehaviour
     {
         currentBuildMode = BuildMode.City;
         Debug.Log($"建築モード：{currentBuildMode}");
+
+        // 都市の建築可能な頂点をハイライト表示
+        UpdateHighlight();
     }
 
     // 頂点がクリックされた際,現在のビルドモードに応じて、頂点に建物を建てるか、都市にアップグレードするかを判断する
@@ -124,13 +127,12 @@ public class GameManager : MonoBehaviour
         {
             // 頂点リセット
             v.ResetHighlight();
-            v.Show();
         }
 
         foreach(var e in BoardBuilder.Instance.edges)
         {
+            // 辺リセット
             e.view.ResetHighlight();
-            e.view.Show();
         }
     }
 
@@ -217,18 +219,19 @@ public class GameManager : MonoBehaviour
 
             case BuildMode.None:
 
-                // 全表示（ターン開始時など）
-                ShowAll();
+                // 全非表示（ターン開始時など）
+                HideAll();
                 break;
         }
     }
 
-    public void ShowAll()
+    // 全ての頂点と辺を非表示
+    public void HideAll()
     {
         foreach(var v in BoardBuilder.Instance.vertices)
-            v.ResetHighlight();
+            v.Hide();
 
         foreach(var e in BoardBuilder.Instance.edges)
-            e.view.ResetHighlight();
+            e.view.Hide();
     }
 }
