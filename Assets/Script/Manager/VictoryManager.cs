@@ -30,6 +30,7 @@ public class VictoryManager : MonoBehaviour
         }
     }
 
+    // ゲーム終了処理
     private void EndGame(Player player)
     {
         Debug.Log($"ゲーム終了勝者： {player.playerID + 1}");
@@ -39,6 +40,12 @@ public class VictoryManager : MonoBehaviour
 
         // リザルト表示
         ResultUI.Instance.Show(player);
+
+        // 右のUIを非表示
+        RightPanelManager.Instance.HideAll();
+
+        // 左のUIを非表示
+        LeftButtonsPanel.Instance.HideAll();
     }
 
 }

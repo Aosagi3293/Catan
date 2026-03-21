@@ -25,6 +25,7 @@ public class StartUI : MonoBehaviour
         Show();
     }
 
+    // UIの初期化
     private void InitializeUI()
     {
         var uiDoc = GetComponent<UIDocument>();
@@ -34,6 +35,7 @@ public class StartUI : MonoBehaviour
         startButton.clicked += OnStartClicked;
     }
 
+    // スタートボタンがクリックされたときの処理
     void OnStartClicked()
     {
         SoundManager.Instance.PlayClickAudio();
