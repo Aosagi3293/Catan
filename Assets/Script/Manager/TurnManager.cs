@@ -36,6 +36,8 @@ public class TurnManager : MonoBehaviour
 
     public int currentPlayerIndex = 0; // 現在のプレイヤーのインデックス
     private int maxPlayer = 4;  // プレイヤーの最大数
+
+    bool isLogShown = false;    // ログ表示用フラグ
     
     private void Awake()
     {
@@ -55,6 +57,7 @@ public class TurnManager : MonoBehaviour
         ChangeState(TurnState.None);
     }
 
+    // 初期配置フェーズ開始
     public void StartSetupPhase()
     {
         gameState = GameState.Setup;
@@ -72,6 +75,7 @@ public class TurnManager : MonoBehaviour
         GameManager.Instance.UpdateHighlight();
     }
 
+    // 初期配置フェーズで建築が完了したときの処理
     public void OnSetupBuildComplete()
     {
         setupIndex++;
@@ -95,6 +99,7 @@ public class TurnManager : MonoBehaviour
         GameManager.Instance.UpdateHighlight();
     }
 
+    // 初期配置フェーズで道の建築が完了したときの処理
     private void EndSetupPhase()
     {
         Debug.Log("初期配置終了");
@@ -106,11 +111,13 @@ public class TurnManager : MonoBehaviour
         ChangeState(TurnState.TurnStart);
     }
 
+    // ターンの更新処理
     void Update()
     {
         UpdateTurn();   // ターンの更新処理
     }
 
+    // ターンの更新処理
     void UpdateTurn()
     {
         if (gameState == GameState.Start) return;
@@ -149,6 +156,7 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    // ターン開始の処理
     void TurnStart()
     {
         // ターンの開始処理
@@ -171,6 +179,7 @@ public class TurnManager : MonoBehaviour
         ChangeState(TurnState.DiceRoll);
     }
 
+    // ダイスロールの処理
     void DiceRoll()
     {
         if(isDiceRolled) return;
@@ -194,7 +203,7 @@ public class TurnManager : MonoBehaviour
         DiceUI.Instance.Open();
     }
 
-    bool isLogShown = false;    // ログ表示用フラグ
+    // 行動フェーズの処理
     void Action()
     {
         // 行動フェーズの処理
@@ -210,6 +219,7 @@ public class TurnManager : MonoBehaviour
         }
     }
 
+    // ターン終了の処理
     void TurnEnd()
     {
         // ターンの終了処理

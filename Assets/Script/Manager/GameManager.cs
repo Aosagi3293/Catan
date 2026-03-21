@@ -40,9 +40,17 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    // ゲーム開始処理
     public void StartGame()
     {
+        // 初期配置フェーズ開始
         TurnManager.Instance.StartSetupPhase();
+
+        // 左のUIを表示
+        LeftButtonsPanel.Instance.ShowAll();
+
+        // 右のUIをプレイヤーパネルに切り替えて表示
+        RightPanelManager.Instance.ShowPlayerPanel();
     }
 
     // ダイスの結果を記録
@@ -121,6 +129,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // 全ての頂点と辺のハイライトをリセット
     public void ResetAllHighlights()
     {
         foreach(var v in BoardBuilder.Instance.vertices)
@@ -136,6 +145,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // 建築可能な場所をハイライト表示
     public void UpdateHighlight()
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();
