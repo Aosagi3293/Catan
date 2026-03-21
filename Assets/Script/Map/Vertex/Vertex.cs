@@ -209,7 +209,8 @@ public class Vertex : MonoBehaviour
     {
         Show();
 
-        if(GameManager.Instance.currentBuildMode != BuildMode.City && currentBuilding != null)
+        if((GameManager.Instance.currentBuildMode != BuildMode.City || 
+            buildingType == BuildingType.City) && currentBuilding != null)
         {
             // 都市のハイライト状態もリセット
             isCityHighlight = false;
@@ -242,6 +243,7 @@ public class Vertex : MonoBehaviour
     void HighlightBuilding()
     {
         if(currentBuilding == null) return;
+        if(buildingType != BuildingType.Settlement) return;
 
         originalColor = currentBuilding.GetComponent<Renderer>().material.color;
         playerColor = originalColor; // 保存しておいた色をベースにする
@@ -252,13 +254,17 @@ public class Vertex : MonoBehaviour
     // 都市のハイライトを更新
     private void Update()
     {
-        if (isCityHighlight && currentBuilding != null)
+        if (isCityHighlight && currentBuilding != null && buildingType == BuildingType.Settlement)
         {
             Renderer r = currentBuilding.GetComponent<Renderer>();
 
             playerColor = Color.Lerp(Color.white, originalColor, Mathf.PingPong(Time.time, 0.6f) + 0.4f);
             
             r.material.color = playerColor;
+        }
+        else if(currentBuilding != null && buildingType == BuildingType.Settlement)
+        {
+            ResetHighlight();
         }
     }
 }
