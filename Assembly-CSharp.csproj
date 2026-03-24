@@ -78,6 +78,7 @@
     <Compile Include="Assets\Script\Manager\PrefabManager.cs" />
     <Compile Include="Assets\Script\UI\ResultUI.cs" />
     <Compile Include="Assets\Script\UI\PlayersInfo.cs" />
+    <Compile Include="Assets\Script\Manager\RobberManager.cs" />
     <Compile Include="Assets\Script\UI\LeftButtonsPanel.cs" />
     <Compile Include="Assets\Script\UI\StartButton.cs" />
     <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />

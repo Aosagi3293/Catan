@@ -27,10 +27,11 @@ public class ResourceDistributor : MonoBehaviour
 
         foreach(var hex in allHexTiles)
         {
-            // 砂漠除外
-            if(hex.resourceType == ResourceType.None)
-                continue;
-
+            // 出目が７なら盗賊フェーズ、そうでなければ資源配布
+            if(hex.numberToken == 7)
+            {
+                RobberManager.Instance.OnDicedSeven();
+            }
             if(hex.numberToken == diceNumber)
             {
                 DistributeFromHex(hex);
@@ -38,6 +39,7 @@ public class ResourceDistributor : MonoBehaviour
         }
     }
 
+    // タイルから資源を配布する処理
     private void DistributeFromHex(HexTile hex)
     {
         Debug.Log( $"Tile {hex.tileID} 発動 " + $"{hex.resourceType}" );
@@ -48,6 +50,7 @@ public class ResourceDistributor : MonoBehaviour
         }
     }
 
+    // 頂点に資源を配布する処理
     private void GiveResource(Vertex v, ResourceType type)
     {
         if(!v.isOccupied) return;

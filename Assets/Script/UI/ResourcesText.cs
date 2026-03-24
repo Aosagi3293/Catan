@@ -56,6 +56,7 @@ public class ResourcesText : MonoBehaviour
         res.style.display = display;
     }
 
+    // UI更新
     public void UiUpdate()
     {
         SetVisible(true);

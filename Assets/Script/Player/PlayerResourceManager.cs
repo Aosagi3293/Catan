@@ -15,7 +15,7 @@ public enum ResourceType
 public class PlayerResourceManager : MonoBehaviour
 {
     // 資源の種類とその数量を管理する辞書
-    Dictionary<ResourceType, int> resources = new Dictionary<ResourceType, int>();
+    public Dictionary<ResourceType, int> resources = new Dictionary<ResourceType, int>();
 
     private void Awake()
     {
