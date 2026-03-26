@@ -26,6 +26,13 @@ public class HexTile : MonoBehaviour
         resourceType = type;
 
         ApplyVisual();
+
+        // タイルの番号が７ならRobberManagerに通知する
+        if(numberToken == 7)
+        {
+            RobberManager.Instance.currentTile = this;
+            RobberManager.Instance.SetupRobber();
+        }
     }
 
     public void ApplyVisual()
@@ -39,5 +46,13 @@ public class HexTile : MonoBehaviour
         if (visual.mesh != null) mf.mesh = visual.mesh;
 
         if (visual.material != null) mr.material = visual.material;
+    }
+
+    private void OnMouseDown()
+    {
+        if(RobberManager.Instance.isRobberPhase) return;
+        {
+            RobberManager.Instance.TryMOuseDown(this);
+        }
     }
 }
