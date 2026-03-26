@@ -7,6 +7,9 @@ public class RobberManager : MonoBehaviour
     public bool isRobberPhase = false;
     public HexTile currentTile;
 
+    [Space(20), Header("入力項目")]
+    [Header("盗賊オブジェクト")] public GameObject robberObject; // 盗賊のオブジェクト
+
     private void Awake()
     {
         // If文でInstanceがnullでない、かつInstanceが自分自身でない場合はインスタンスを破壊する
@@ -20,10 +23,22 @@ public class RobberManager : MonoBehaviour
         Instance = this;
     }
 
+    public void SetupRobber()
+    {
+        // 盗賊オブジェクトの初期配置設定
+        if(currentTile != null && robberObject != null)
+        {
+            Instantiate(robberObject);
+            robberObject.transform.position = currentTile.transform.position + Vector3.up * 0.17f;   // 7番タイルに配置
+        }
+    }
+
     // 出目が７なら飛び出し
     public void OnDicedSeven()
     {
         Debug.Log("盗賊フェーズ開始");
+
+        isRobberPhase = true;
 
         DiscardResources();
     }
@@ -83,7 +98,31 @@ public class RobberManager : MonoBehaviour
         }
     }
 
+    // タイルの選択処理
+    public void TryMOuseDown(HexTile tile)
+    {
+        if(tile == currentTile)
+        {
+            Debug.Log("同じタイルは選択できません");
+            return;
+        }
+
+        MoveRobber(tile);
+    }
+
     // タイルの移動
+    private void MoveRobber(HexTile tile)
+    {
+        currentTile = tile;
+
+        Debug.Log($"盗賊移動: タイルNo.{tile.tileID} ({tile.resourceType})");
+
+        // タイルの更新
+        robberObject.transform.position = currentTile.transform.position + Vector3.up * 0.15f;
+
+        isRobberPhase = false;
+    }
+
     // 資源タイルの生産停止
     // 奪取処理
 }
