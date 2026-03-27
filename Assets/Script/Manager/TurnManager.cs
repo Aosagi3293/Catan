@@ -38,6 +38,10 @@ public class TurnManager : MonoBehaviour
     private int maxPlayer = 4;  // プレイヤーの最大数
 
     bool isLogShown = false;    // ログ表示用フラグ
+
+    [Header("デバッグ用")]
+    public bool forceDice = false;
+    public int forcedDiceValue = 7;
     
     private void Awake()
     {
@@ -115,6 +119,17 @@ public class TurnManager : MonoBehaviour
     void Update()
     {
         UpdateTurn();   // ターンの更新処理
+
+        if(Input.GetKeyDown(KeyCode.Alpha7))
+        {
+            forceDice = true;
+            forcedDiceValue = 7;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Alpha0))
+        {
+            forceDice = false;
+        }
     }
 
     // ターンの更新処理
@@ -185,18 +200,31 @@ public class TurnManager : MonoBehaviour
         if(isDiceRolled) return;
         isDiceRolled = true;
 
-        // ダイスロールの処理
-        Debug.Log($"ダイスを振る");
+        Debug.Log("ダイスを振る");
 
         int total = 0; // ダイスの合計値(リセット)
 
-        for(int i = 0; i < 2; i++)
+        // デバッグ処理
+        if(forceDice)
         {
-            int dice = Random.Range(1, 7);
+            total = forcedDiceValue;
 
-            GameManager.Instance.DiceResult(i, dice);
+            // UI用にそれっぽく分割
+            GameManager.Instance.diesAResult = total / 2;
+            GameManager.Instance.diesBResult = total - GameManager.Instance.diesAResult;
 
-            total += dice;
+            Debug.Log($"デバッグダイス：{total}");
+        }
+        else
+        {
+            for(int i = 0; i < 2; i++)
+            {
+                int dice = Random.Range(1, 7);
+
+                GameManager.Instance.DiceResult(i, dice);
+
+                total += dice;
+            }
         }
 
         // UI起動

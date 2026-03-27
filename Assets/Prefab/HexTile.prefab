@@ -90,7 +90,7 @@ SpriteRenderer:
   m_Size: {x: 5, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &797775272587772127
 MonoBehaviour:
@@ -105,6 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapTile
   tileID: 0
-  numberToken: 0
   resourceType: 0
+  numberToken: 0
+  resourceVisual: {fileID: 0}
   vertices: []
+  Radius: 1

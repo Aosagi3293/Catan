@@ -36,6 +36,7 @@ public class LeftButtonsPanel : MonoBehaviour
         trade = root.Q<Button>("Trade");
         build = root.Q<Button>("Build");
 
+        // 背景クリック貫通
         var container = root.Q("LeftButtons");
         container.pickingMode = PickingMode.Ignore;
 
