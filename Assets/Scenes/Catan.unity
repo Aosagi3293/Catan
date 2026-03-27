@@ -1811,7 +1811,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1789187952
 Transform:
   m_ObjectHideFlags: 0
@@ -2064,6 +2064,8 @@ MonoBehaviour:
   isWaitingRoad: 0
   lastPlacedSettlement: {fileID: 0}
   currentPlayerIndex: 0
+  forceDice: 0
+  forcedDiceValue: 7
 --- !u!1 &1979896570
 GameObject:
   m_ObjectHideFlags: 0

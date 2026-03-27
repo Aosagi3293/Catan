@@ -50,7 +50,8 @@ public class HexTile : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if(RobberManager.Instance.isRobberPhase) return;
+        Debug.Log($"タイル ({numberToken}) がクリックされました");
+        if(!RobberManager.Instance.isRobberPhase) return;
         {
             RobberManager.Instance.TryMOuseDown(this);
         }

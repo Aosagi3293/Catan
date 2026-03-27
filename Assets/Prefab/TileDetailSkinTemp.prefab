@@ -269,6 +269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1534974325271276995}
   - component: {fileID: 8830524448515939395}
+  - component: {fileID: 5397393230640502019}
   m_Layer: 0
   m_Name: TileDetailSkinTemp
   m_TagString: Untagged
@@ -311,6 +312,28 @@ MonoBehaviour:
   resourceVisual: {fileID: 3000182367100071589}
   vertices: []
   Radius: 1
+--- !u!64 &5397393230640502019
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4879183169897344947}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 3078ae27edb66534787d012b1bf9b1ff, type: 3}
 --- !u!1 &7208857722798992210
 GameObject:
   m_ObjectHideFlags: 0

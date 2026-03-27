@@ -35,6 +35,7 @@ public class RightPanelManager : MonoBehaviour
         tradePanel = root.Q("Trade");
         buildPanel = root.Q("Build");
 
+        // 背景クリック貫通
         var container = root.Q("ContentContainer");
         container.pickingMode = PickingMode.Ignore;
 

@@ -132,7 +132,6 @@ public class UiText : MonoBehaviour
         isTotalShowing = true;
         
         // 資源配布
-
         ResourceDistributor.Instance.Distribute(total);
 
         yield return new WaitForSeconds(2f);

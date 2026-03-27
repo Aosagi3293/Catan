@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RobberManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class RobberManager : MonoBehaviour
 
     [Space(20), Header("入力項目")]
     [Header("盗賊オブジェクト")] public GameObject robberObject; // 盗賊のオブジェクト
+    private GameObject robberInstance;
 
     private void Awake()
     {
@@ -23,13 +25,13 @@ public class RobberManager : MonoBehaviour
         Instance = this;
     }
 
+    // 盗賊オブジェクトの初期配置設定
     public void SetupRobber()
     {
-        // 盗賊オブジェクトの初期配置設定
         if(currentTile != null && robberObject != null)
         {
-            Instantiate(robberObject);
-            robberObject.transform.position = currentTile.transform.position + Vector3.up * 0.17f;   // 7番タイルに配置
+            robberInstance = Instantiate(robberObject);
+            robberInstance.transform.position = currentTile.transform.position + Vector3.up * 0.17f;   // 7番タイルに配置
         }
     }
 
@@ -89,13 +91,15 @@ public class RobberManager : MonoBehaviour
             // プレイヤーから資源を削除
             if(p.RemoveResource(randomType, 1))
             {
-                Debug.Log($"{p.playerName} は {amount} 枚の資源を捨てる");
+                Debug.Log($"プレイヤー {p.playerID} は {randomType} を１枚を捨てる");
             }
             else
             {
                 i--;   // 資源がなければやり直し
             }
         }
+
+        Debug.Log($"プレイヤー {p.playerID} は計 {amount} 枚の資源を捨てました");
     }
 
     // タイルの選択処理
@@ -115,14 +119,84 @@ public class RobberManager : MonoBehaviour
     {
         currentTile = tile;
 
-        Debug.Log($"盗賊移動: タイルNo.{tile.tileID} ({tile.resourceType})");
+        Debug.Log($"盗賊移動: タイルNo.{tile.tileID}, タイル番号： {tile.numberToken}, 資源タイプ： {tile.resourceType}");
 
         // タイルの更新
-        robberObject.transform.position = currentTile.transform.position + Vector3.up * 0.15f;
+        robberInstance.transform.position = currentTile.transform.position + Vector3.up * 0.15f;
 
         isRobberPhase = false;
+
+        StealResource(tile);
     }
 
-    // 資源タイルの生産停止
+    // 隣接するプレイヤーの取得
+    private List<Player> GetAdjacentPlayers(HexTile tile)
+    {
+        // リストを作成し、頂点に隣接する建物の所有者を取得
+        HashSet<Player> player = new HashSet<Player>();
+
+        foreach(var v in tile.vertices)
+        {
+            if(v.owner != null)
+            {
+                player.Add(v.owner);
+            }
+        }
+
+        return new List<Player>(player);
+    }
+
     // 奪取処理
+    private void StealResource(HexTile tile)
+    {
+        var players = GetAdjacentPlayers(tile);
+
+        // 自身は除外
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+        players.Remove(current);
+
+        if(players.Count == 0)
+        {
+            Debug.Log("奪える相手が存在しません");
+        }
+
+        // ランダムで奪取するプレイヤーを選出
+        Player target = players[Random.Range(0, players.Count)];
+
+        StealRandomResource(current, target);
+    }
+
+    // プレイヤーから資源を奪う処理
+    private void StealRandomResource(Player from, Player to)
+    {
+        
+        List<ResourceType> pool = new List<ResourceType>();
+
+        // 選出されたプレイヤーの資源をリストとして取得
+        foreach(var kv in to.resource.resources)
+        {
+            for(int i = 0; i < kv.Value; i++)
+            {
+                pool.Add(kv.Key);
+            }
+        }
+
+        if(pool.Count == 0)
+        {
+            Debug.Log("相手がいない");
+            return;
+        }
+
+        // リストからランダムに一枚を選択
+        ResourceType stolen = pool[Random.Range(0, pool.Count)];
+
+        // 選ばれた資源を１枚奪取
+        to.RemoveResource(stolen, 1);
+        from.AddResource(stolen, 1);
+
+        Debug.Log($"プレイヤー {from.playerID} がプレイヤー {to.playerID} から {stolen} を奪った");
+
+        // UIの更新
+        ResourcesText.Instance.UiUpdate();
+    }
 }
