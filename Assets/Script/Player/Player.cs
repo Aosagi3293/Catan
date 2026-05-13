@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // 各プレーヤーのIDを表すクラス
 public class Player : MonoBehaviour
@@ -11,6 +12,10 @@ public class Player : MonoBehaviour
     public int victoryPoints = 0;
 
     public int settlementCount = 0;
+
+    public List<DevCardData> devCards = new List<DevCardData>();    // 発展カードリスト
+
+    public List<DevCardData> usedThisTurn = new List<DevCardData>();    // 使用制限カードリスト
 
     // 資源を追加するメソッド
     public void AddResource(ResourceType type, int amount)

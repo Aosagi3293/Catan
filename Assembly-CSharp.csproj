@@ -50,6 +50,7 @@
     <Compile Include="Assets\Script\System\ResourceDistributor\InitialResourceDistributor.cs" />
     <Compile Include="Assets\Script\Manager\MapTileManager.cs" />
     <Compile Include="Assets\Script\Manager\PlayerManager.cs" />
+    <Compile Include="Assets\Script\System\DevCard\DevCardData.cs" />
     <Compile Include="Assets\Script\Map\HexRingPlacer.cs" />
     <Compile Include="Assets\Script\Manager\DiesUI.cs" />
     <Compile Include="Assets\Script\Manager\VictoryManager.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="Assets\Script\UI\ResultUI.cs" />
     <Compile Include="Assets\Script\UI\PlayersInfo.cs" />
     <Compile Include="Assets\Script\Manager\RobberManager.cs" />
+    <Compile Include="Assets\Script\System\DevCard\DevCardDeck.cs" />
     <Compile Include="Assets\Script\UI\LeftButtonsPanel.cs" />
     <Compile Include="Assets\Script\UI\StartButton.cs" />
     <Compile Include="Assets\Script\System\Bild\SetupRoadPlacer.cs" />
