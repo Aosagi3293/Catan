@@ -51,6 +51,14 @@ public class GameManager : MonoBehaviour
 
         // 右のUIをプレイヤーパネルに切り替えて表示
         RightPanelManager.Instance.ShowPlayerPanel();
+
+        ResetGame();
+    }
+
+    // ゲームのリセット処理
+    public void ResetGame()
+    {
+        DevCardDeck.Instance.Shuffle();
     }
 
     // ダイスの結果を記録
