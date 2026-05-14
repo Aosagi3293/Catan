@@ -64,6 +64,17 @@ public class BuildCostManager : MonoBehaviour
                     { ResourceType.Wheat, 2},
                     { ResourceType.Ore, 3},
                 }
+            },
+
+            // 発展カード
+            {
+                BuildType.Development,
+                new Dictionary<ResourceType, int>()
+                {
+                    { ResourceType.Sheep, 1},
+                    { ResourceType.Wheat, 1},
+                    { ResourceType.Ore, 1},
+                }
             }
         };
     }

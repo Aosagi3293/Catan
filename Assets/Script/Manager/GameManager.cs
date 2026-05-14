@@ -252,4 +252,20 @@ public class GameManager : MonoBehaviour
         foreach(var e in BoardBuilder.Instance.edges)
             e.view.Hide();
     }
+
+    // 発展カードのコスト確認
+    public void CanCardDraw()
+    {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        if(BuildCostManager.Instance.CanBuild(current, BuildType.Development))
+        {
+            // コストが払えるならカードを引く
+            DevCardDeck.Instance.DrawCard();
+        }
+        else
+        {
+            Debug.Log("資源が足りません");
+        }
+    }
 }
