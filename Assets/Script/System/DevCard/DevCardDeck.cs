@@ -36,6 +36,10 @@ public class DevCardDeck : MonoBehaviour
     // デッキからカードを引く
     public DevCardData DrawCard()
     {
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        BuildCostManager.Instance.PayCost(current, BuildType.Development);
+
         // デッキが空でないことを確認
         if(deck.Count == 0)
         {
