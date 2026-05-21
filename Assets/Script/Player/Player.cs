@@ -9,9 +9,16 @@ public class Player : MonoBehaviour
 
     public string playerName;
     public Material playerColor;
+    public int settlementCount = 0;
+
+    [Space(20), Header("獲得ポイント")]
     public int victoryPoints = 0;
 
-    public int settlementCount = 0;
+    [Space(20), Header("騎士力ポイント")]
+    public int knightPoints = 0;
+
+    [Space(20), Header("最大騎士力の所持状況")]
+    public bool isLargestArmy = false;
 
     public List<DevCardData> devCards = new List<DevCardData>();    // 発展カードリスト
 
@@ -33,5 +40,11 @@ public class Player : MonoBehaviour
     private bool IsTurn()
     {
         return TurnManager.Instance.currentPlayerIndex == playerID;
+    }
+
+    // 発展カードの制限を解除するメソッド
+    public void LiftTheRestriction()
+    {
+        usedThisTurn.Clear();
     }
 }

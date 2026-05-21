@@ -261,7 +261,13 @@ public class GameManager : MonoBehaviour
         if(BuildCostManager.Instance.CanBuild(current, BuildType.Development))
         {
             // コストが払えるならカードを引く
-            DevCardDeck.Instance.DrawCard();
+            var card = DevCardDeck.Instance.DrawCard();
+            if(card != null)
+            {
+                // カードをプレイヤーに追加
+                current.devCards.Add(card);
+                current.usedThisTurn.Add(card);
+            }
         }
         else
         {

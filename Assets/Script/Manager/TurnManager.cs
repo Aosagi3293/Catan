@@ -261,6 +261,11 @@ public class TurnManager : MonoBehaviour
             currentPlayerIndex = 0;
         }
 
+        Player current = TurnManager.Instance.GetCurrentPlayer();
+
+        // 制限カードの解除処理
+        current.LiftTheRestriction();
+
         // 次のプレイヤーのターン開始へ
         ChangeState(TurnState.TurnStart);
     }
