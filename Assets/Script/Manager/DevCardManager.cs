@@ -108,7 +108,12 @@ public class DevCardManager : MonoBehaviour
     // 街道建設カードの効果実装
     private void RoadBuildingCardPlay()
     {
+        // buildMOdeをRoadBuildingに変更して、道を可視化＆建築可能にする
+        GameManager.Instance.SetBuildModeRoad();
 
+        // コストを無視させる
+
+        // 2本の道を建てることができるようにする
     }
 
     // 発見カードの効果実装

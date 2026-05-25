@@ -16,6 +16,9 @@ public static class EdgeBuilder
 
         road.GetComponent<Renderer>().material = p.playerColor;
 
+        // コストの支払い
+        BuildCostManager.Instance.PayCost(p, BuildType.Road);
+
         if(TurnManager.Instance.isSetupPhase)
         {
             TurnManager.Instance.isWaitingRoad = false;

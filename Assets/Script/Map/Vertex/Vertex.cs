@@ -63,6 +63,9 @@ public class Vertex : MonoBehaviour
     // 建築可能判定
     public bool CanBuild(Player p)
     {
+        // コストが足りなければ建築不可
+        if(!BuildCostManager.Instance.CanBuildCost(p, BuildType.Settlement)) return false;
+
         // 既に建物があるなら建築不可
         if(isOccupied) return false;
 
@@ -86,7 +89,7 @@ public class Vertex : MonoBehaviour
         return true;
     }
 
-    // アップグレード可能判定
+    // 家又は都市との接続判定
     private bool HasOwnRoad(Player p)
     {
         // この地点に集まっている「道」を1本ずつ取り出す
@@ -120,6 +123,9 @@ public class Vertex : MonoBehaviour
 
         house.GetComponent<Renderer>().material = owner.playerColor;
 
+        // コストの支払い
+        BuildCostManager.Instance.PayCost(owner, BuildType.Settlement);
+
         // 現在建っている建物を更新
         currentBuilding = house;
 
@@ -148,6 +154,9 @@ public class Vertex : MonoBehaviour
     // アップグレード可能判定
     public bool CanUpgrade(Player p)
     {
+        // コストが足りなければ建築不可
+        if(!BuildCostManager.Instance.CanBuildCost(p, BuildType.City)) return false;
+
         // 自身の保有する家ならアップグレード可能
         return owner == p && buildingType == BuildingType.Settlement;
     }
@@ -168,6 +177,9 @@ public class Vertex : MonoBehaviour
 
         // 街の色をプレイヤーカラーに設定
         city.GetComponent<Renderer>().material = owner.playerColor;
+
+        // コストの支払い
+        BuildCostManager.Instance.PayCost(owner, BuildType.City);
 
         // 現在建っている建物を更新
         currentBuilding = city;

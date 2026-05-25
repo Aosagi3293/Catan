@@ -26,6 +26,9 @@ public class Edge
             if(last != a && last != b) return false;
         }
 
+        // コストが足りなければ建築不可
+        if(!BuildCostManager.Instance.CanBuildCost(p, BuildType.Road)) return false;
+
         // 既に道があるなら建築不可
         if(hasRoad) return false;
 

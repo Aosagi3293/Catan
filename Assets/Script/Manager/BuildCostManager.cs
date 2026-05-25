@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public enum BuildType
 {
-    House,
+    Settlement,
     Road,
     City,
     Development
@@ -36,7 +36,7 @@ public class BuildCostManager : MonoBehaviour
         {
             // 家
             {
-                BuildType.House,
+                BuildType.Settlement,
                 new Dictionary<ResourceType, int>()
                 {
                     { ResourceType.Wood, 1},
@@ -80,7 +80,7 @@ public class BuildCostManager : MonoBehaviour
     }
 
     // 建築可能判定
-    public bool CanBuild(Player player, BuildType type)
+    public bool CanBuildCost(Player player, BuildType type)
     {
         var cost = buildCosts[type];
 
@@ -100,7 +100,7 @@ public class BuildCostManager : MonoBehaviour
     // 支払い
     public bool PayCost(Player player, BuildType type)
     {
-        if(!CanBuild(player, type))
+        if(!CanBuildCost(player, type))
         {
             Debug.Log("支払い不可");
             return false;

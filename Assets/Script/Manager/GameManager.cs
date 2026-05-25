@@ -258,7 +258,7 @@ public class GameManager : MonoBehaviour
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
-        if(BuildCostManager.Instance.CanBuild(current, BuildType.Development))
+        if(BuildCostManager.Instance.CanBuildCost(current, BuildType.Development))
         {
             // コストが払えるならカードを引く
             var card = DevCardDeck.Instance.DrawCard();
