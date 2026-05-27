@@ -9,6 +9,10 @@ public class DevCardManager : MonoBehaviour
 
     private Player LargestArmyPlayer;   // 最大騎士力を持つプレイヤーを識別
 
+    public bool canRoadBuildingCardPlay = false;
+
+    public int BuiltRoads = 0;  // 街道建設カードで建てた道路の数
+
     private void Awake()
     {
         // If文でInstanceがnullでない、かつInstanceが自分自身でない場合はインスタンスを破壊する
@@ -108,7 +112,14 @@ public class DevCardManager : MonoBehaviour
     // 街道建設カードの効果実装
     private void RoadBuildingCardPlay()
     {
+        // buildMOdeをRoadBuildingに変更して、道を可視化＆建築可能にする
+        GameManager.Instance.SetBuildModeRoad();
 
+        // 2本の道を建てることができるようにする
+        BuiltRoads = 0;
+
+        // コストを無視させる
+        canRoadBuildingCardPlay = true;
     }
 
     // 発見カードの効果実装
