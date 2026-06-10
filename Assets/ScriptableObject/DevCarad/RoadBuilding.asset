@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: RoadBuilding
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
   cardName: "\u8857\u9053\u5EFA\u8A2D"
-  cardType: 2
+  cardType: 3
   icon: {fileID: 0}

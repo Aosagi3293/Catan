@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum DevCardType
 {
+    None,
     Knight,
     VictoryPoint,
     RoadBuilding,

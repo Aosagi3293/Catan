@@ -32,6 +32,7 @@ public class RobberManager : MonoBehaviour
         {
             robberInstance = Instantiate(robberObject);
             robberInstance.transform.position = currentTile.transform.position + Vector3.up * 0.17f;   // 7番タイルに配置
+            robberInstance.GetComponent<Renderer>().material.color = Color.white;    // 盗賊の色を白に設定
         }
     }
 

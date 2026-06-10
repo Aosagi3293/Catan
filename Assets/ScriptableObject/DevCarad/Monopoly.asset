@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Monopoly
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
   cardName: "\u72EC\u5360"
-  cardType: 4
+  cardType: 5
   icon: {fileID: 0}

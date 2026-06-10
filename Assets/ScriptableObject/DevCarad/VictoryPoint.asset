@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: VictoryPoint
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
   cardName: "\u52DD\u5229\u30DD\u30A4\u30F3\u30C8"
-  cardType: 1
+  cardType: 2
   icon: {fileID: 0}

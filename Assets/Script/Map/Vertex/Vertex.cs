@@ -63,8 +63,11 @@ public class Vertex : MonoBehaviour
     // 建築可能判定
     public bool CanBuild(Player p)
     {
-        // コストが足りなければ建築不可
-        if(!BuildCostManager.Instance.CanBuildCost(p, BuildType.Settlement)) return false;
+        // 初期配置以外でコストが足りなければ建築不可
+        if(!TurnManager.Instance.isSetupPhase)
+        {
+            if(!BuildCostManager.Instance.CanBuildCost(p, BuildType.Settlement)) return false;
+        }
 
         // 既に建物があるなら建築不可
         if(isOccupied) return false;
