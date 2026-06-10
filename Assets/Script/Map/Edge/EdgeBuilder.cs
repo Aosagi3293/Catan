@@ -17,12 +17,7 @@ public static class EdgeBuilder
         road.GetComponent<Renderer>().material = p.playerColor;
 
         // 街道建設カードの効果で建てた道の場合はコストを支払わない
-        if(!DevCardManager.Instance.canRoadBuildingCardPlay)
-        {
-            // コストの支払い
-            BuildCostManager.Instance.PayCost(p, BuildType.Road);
-        }
-        else
+        if(DevCardManager.Instance.canRoadBuildingCardPlay)
         {
             // 建てた道のカウント
             DevCardManager.Instance.BuiltRoads++;
@@ -31,6 +26,11 @@ public static class EdgeBuilder
             {
                 DevCardManager.Instance.canRoadBuildingCardPlay = false;
             }
+        }
+        else
+        {
+            // コストの支払い
+            BuildCostManager.Instance.PayCost(p, BuildType.Road);
         }
         
         if(TurnManager.Instance.isSetupPhase)

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Kinght
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
   cardName: "\u9A0E\u58EB"
-  cardType: 0
+  cardType: 1
   icon: {fileID: 0}

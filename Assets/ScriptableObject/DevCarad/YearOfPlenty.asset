@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: YearOfPlenty
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
   cardName: "\u767A\u898B"
-  cardType: 3
+  cardType: 4
   icon: {fileID: 0}
