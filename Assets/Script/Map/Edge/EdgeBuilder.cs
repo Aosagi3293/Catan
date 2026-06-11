@@ -24,6 +24,9 @@ public static class EdgeBuilder
 
             if(DevCardManager.Instance.BuiltRoads >= 2)
             {
+                // 街道建設カードの処理終了
+                DevCardManager.Instance.OnDevCardUseFinished();
+
                 DevCardManager.Instance.canRoadBuildingCardPlay = false;
             }
         }

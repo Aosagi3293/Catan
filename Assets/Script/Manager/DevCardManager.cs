@@ -28,8 +28,13 @@ public class DevCardManager : MonoBehaviour
 
     public void UseDevCard()
     {
+        TurnManager.Instance.ChangeState(TurnState.ResolvingCard);
+
         switch(cardType)
-        {
+        {   
+            case DevCardType.None:
+
+                break;
             case DevCardType.Knight:
 
                 // 騎士カードの効果実装
@@ -132,5 +137,12 @@ public class DevCardManager : MonoBehaviour
     private void MonopolyCardPlay()
     {
 
+    }
+
+    // 発展カード処理終了
+    public void OnDevCardUseFinished()
+    {
+        // ターン状態をActionに変更
+        TurnManager.Instance.ChangeState(TurnState.Action);
     }
 }
