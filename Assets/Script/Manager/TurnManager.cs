@@ -6,7 +6,9 @@ public enum TurnState
     TurnStart,
     DiceRoll,
     Action,
-    TurnEnd
+    TurnEnd,
+    Event,
+    ResolvingCard
 }
 
 // ターン管理クラス
@@ -15,7 +17,7 @@ public class TurnManager : MonoBehaviour
     // シングルトンの実装
     public static TurnManager Instance {get; private set;}
 
-    private TurnState currentState;
+    public TurnState currentState;
 
     public GameState gameState = GameState.Start;
 
@@ -168,6 +170,16 @@ public class TurnManager : MonoBehaviour
                 TurnEnd();
 
                 break;
+            case TurnState.Event:
+                // Eventのターン処理
+                Event();
+
+                break;
+            case TurnState.ResolvingCard:
+                // ResolvingCardのターン処理
+                ResolvingCard();
+
+                break;
         }
     }
 
@@ -234,6 +246,9 @@ public class TurnManager : MonoBehaviour
     // 行動フェーズの処理
     void Action()
     {
+        // ビルドパネルをクリック可能にする
+        BuildPanelController.Instance.Clickable();
+
         // 行動フェーズの処理
         if(!isLogShown) Debug.Log($"行動フェーズ"); // 一度だけ表示
 
@@ -268,6 +283,18 @@ public class TurnManager : MonoBehaviour
 
         // 次のプレイヤーのターン開始へ
         ChangeState(TurnState.TurnStart);
+    }
+
+    // イベントの処理
+    private void Event()
+    {
+        BuildPanelController.Instance.NotClickable();
+    }
+
+    // 発展カードの処理
+    private void ResolvingCard()
+    {
+        BuildPanelController.Instance.NotClickable();
     }
 
     // 状態の変更メソッド

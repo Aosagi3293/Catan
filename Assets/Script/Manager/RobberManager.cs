@@ -5,7 +5,7 @@ public class RobberManager : MonoBehaviour
 {
     public static RobberManager Instance { get; private set; }
 
-    public bool isRobberPhase = false;
+    public bool isRobberPhase = false;  // 盗賊フェーズ（盗賊の移動が可能か）のフラグ
     public HexTile currentTile;
 
     [Space(20), Header("入力項目")]
@@ -39,6 +39,9 @@ public class RobberManager : MonoBehaviour
     // 出目が７なら飛び出し
     public void OnDicedSeven()
     {
+        // イベントターンに移行
+        TurnManager.Instance.ChangeState(TurnState.Event);
+
         Debug.Log("盗賊フェーズ開始");
 
         isRobberPhase = true;
@@ -128,6 +131,20 @@ public class RobberManager : MonoBehaviour
         isRobberPhase = false;
 
         StealResource(tile);
+
+        // イベントターンの終了処理
+        if(TurnManager.Instance.currentState == TurnState.Event)
+        {
+            // イベント処理中なら、イベント処理を終了させる
+            EventEnd();
+        }
+
+        // 騎士カードによる効果ならば、カードの処理を終了させる
+        if(TurnManager.Instance.currentState == TurnState.ResolvingCard)
+        {
+            // 発展カードの処理中なら、カードの処理を終了させる
+            DevCardManager.Instance.OnDevCardUseFinished();
+        }
     }
 
     // 隣接するプレイヤーの取得
@@ -160,17 +177,18 @@ public class RobberManager : MonoBehaviour
         {
             Debug.Log("奪える相手が存在しません");
         }
+        else if(players.Count <= 1)
+        {
+            // ランダムで奪取するプレイヤーを選出
+            Player target = players[Random.Range(0, players.Count)];
 
-        // ランダムで奪取するプレイヤーを選出
-        Player target = players[Random.Range(0, players.Count)];
-
-        StealRandomResource(current, target);
+            StealRandomResource(current, target);
+        }
     }
 
     // プレイヤーから資源を奪う処理
     private void StealRandomResource(Player from, Player to)
     {
-        
         List<ResourceType> pool = new List<ResourceType>();
 
         // 選出されたプレイヤーの資源をリストとして取得
@@ -199,5 +217,12 @@ public class RobberManager : MonoBehaviour
 
         // UIの更新
         ResourcesText.Instance.UiUpdate();
+    }
+
+    // 盗賊イベントの終了
+    private void EventEnd()
+    {
+        // ターン状態をActionに変更
+        TurnManager.Instance.ChangeState(TurnState.Action);
     }
 }

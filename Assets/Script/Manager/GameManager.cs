@@ -98,7 +98,7 @@ public class GameManager : MonoBehaviour
         UpdateHighlight();
     }
 
-    // 頂点がクリックされた際,現在のビルドモードに応じて、頂点に建物を建てるか、都市にアップグレードするかを判断する
+    // 頂点がクリックされた際、現在のビルドモードに応じて、頂点に建物を建てるか、都市にアップグレードするかを判断する
     public void OnVertexClicked(Vertex vertex)
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();

@@ -11,7 +11,7 @@ public enum BuildType
 
 public class BuildCostManager : MonoBehaviour
 {
-    public static BuildCostManager Instance;
+    public static BuildCostManager Instance {get; private set;}
 
     private Dictionary<BuildType, Dictionary<ResourceType, int>> buildCosts;
 
