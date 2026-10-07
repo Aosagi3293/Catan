@@ -29,7 +29,7 @@ public class ResourcesText : MonoBehaviour
     private void Start()
     {
         InitializeUI();
-        SetVisible(false);
+        SetVisible(true);
     }
 
     private void InitializeUI()
@@ -38,8 +38,7 @@ public class ResourcesText : MonoBehaviour
         var root = uiDocument.rootVisualElement;
 
         // 背景クリック貫通
-        res = root.Q<VisualElement>("VisualElement");
-        res.pickingMode = PickingMode.Ignore;
+        res = root.Q<VisualElement>("ResourcesElement");
         
         Wood = root.Q<Label>("Wood");
         Brick = root.Q<Label>("Brick");
