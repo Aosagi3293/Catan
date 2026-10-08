@@ -37,7 +37,6 @@ public class ResourcesText : MonoBehaviour
         var uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
 
-        // 背景クリック貫通
         res = root.Q<VisualElement>("ResourcesElement");
         
         Wood = root.Q<Label>("Wood");
