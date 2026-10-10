@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
     // ゲームのリセット処理
     public void ResetGame()
     {
-        DevCardDeck.Instance.Shuffle();
+        DevCardDeck.Instance.Reset();
     }
 
     // ダイスの結果を記録
@@ -258,15 +258,24 @@ public class GameManager : MonoBehaviour
     {
         Player current = TurnManager.Instance.GetCurrentPlayer();
 
+        // 発展カードの所持数制限
+        if(current.devCards.Count >= 10)
+        {
+            Debug.Log("発展カードの所持数が上限に達しています");
+            return;
+        }
+
+        // コストが払えるか確認
         if(BuildCostManager.Instance.CanBuildCost(current, BuildType.Development))
         {
-            // コストが払えるならカードを引く
+            // カードを引く
             var card = DevCardDeck.Instance.DrawCard();
             if(card != null)
             {
                 // カードをプレイヤーに追加
                 current.devCards.Add(card);
                 current.usedThisTurn.Add(card);
+                DevelopmentCards.Instance.CreateCard(card);
             }
         }
         else

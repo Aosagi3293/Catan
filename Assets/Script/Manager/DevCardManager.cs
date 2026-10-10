@@ -26,7 +26,7 @@ public class DevCardManager : MonoBehaviour
         Instance = this;
     }
 
-    public void UseDevCard()
+    public void UseDevCard(DevCardType cardType)
     {
         TurnManager.Instance.ChangeState(TurnState.ResolvingCard);
 

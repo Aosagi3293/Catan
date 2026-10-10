@@ -1539,7 +1539,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1114243602
 Transform:
   m_ObjectHideFlags: 0
@@ -1622,32 +1622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bb9cc2dbaef8a745a6c84918241a849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DevCardDeck
-  deck:
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 462deb49686a43a4b9ca862c587bd21b, type: 2}
-  - {fileID: 11400000, guid: 54445866c81a9b541975232f67289480, type: 2}
-  - {fileID: 11400000, guid: 54445866c81a9b541975232f67289480, type: 2}
-  - {fileID: 11400000, guid: 54445866c81a9b541975232f67289480, type: 2}
-  - {fileID: 11400000, guid: 54445866c81a9b541975232f67289480, type: 2}
-  - {fileID: 11400000, guid: 54445866c81a9b541975232f67289480, type: 2}
-  - {fileID: 11400000, guid: e35aebb5203065a4482208782dd511b6, type: 2}
-  - {fileID: 11400000, guid: e35aebb5203065a4482208782dd511b6, type: 2}
-  - {fileID: 11400000, guid: fb26953be69f1784696bbba50c6419c1, type: 2}
-  - {fileID: 11400000, guid: fb26953be69f1784696bbba50c6419c1, type: 2}
-  - {fileID: 11400000, guid: 18b197a17558f434f996f5ef8cda128e, type: 2}
-  - {fileID: 11400000, guid: 18b197a17558f434f996f5ef8cda128e, type: 2}
+  deck: []
 --- !u!1 &1209089177
 GameObject:
   m_ObjectHideFlags: 0

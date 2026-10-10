@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="Container" picking-mode="Ignore" style="flex-grow: 1;">
-        <ui:VisualElement name="DevelopmentCards" picking-mode="Ignore" style="flex-grow: 1; position: absolute; height: 100%; width: 100%;"/>
+        <ui:VisualElement name="DevelopmentCards" picking-mode="Ignore" style="flex-grow: 1; position: absolute; height: 266px; width: 1108px; flex-direction: row; -unity-text-align: upper-left; white-space: normal; justify-content: center; align-self: flex-start; align-content: stretch; align-items: flex-start; top: 942px; translate: -50% 0; left: 50%;"/>
         <ui:VisualElement name="SelectCard" picking-mode="Ignore" style="flex-grow: 1; position: absolute; width: 100%; height: 100%;"/>
     </ui:VisualElement>
 </ui:UXML>

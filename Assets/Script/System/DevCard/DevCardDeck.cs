@@ -21,8 +21,53 @@ public class DevCardDeck : MonoBehaviour
         Instance = this;
     }
 
+    public void Reset()
+    {
+        deck.Clear();
+
+        InitializeDeck();
+
+        Shuffle();
+    }
+
+    // デッキにすべての開発カード（計25枚）をセットする
+    private void InitializeDeck()
+    {
+        // 1. 騎士カード (14枚)
+        AddCardsToDeck("DevCards/Knight", 14);
+
+        // 2. 勝利点カード (5枚)
+        AddCardsToDeck("DevCards/VictoryPoint", 5);
+
+        // 3. 街道構築 (2枚)
+        AddCardsToDeck("DevCards/RoadBuilding", 2);
+
+        // 4. 発展 (2枚)
+        AddCardsToDeck("DevCards/YearOfPlenty", 2);
+
+        // 5. 独占 (2枚)
+        AddCardsToDeck("DevCards/Monopoly", 2);
+    }
+
+    // 指定されたパスのカードを指定枚数追加する補助メソッド
+    private void AddCardsToDeck(string path, int count)
+    {
+        DevCardData cardData = Resources.Load<DevCardData>(path);
+        if (cardData != null)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                deck.Add(cardData);
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"カードデータが見つかりません: Resources/{path}");
+        }
+    }
+
     // デッキをシャッフルする
-    public void Shuffle()
+    private void Shuffle()
     {
         for(int i = 0; i < deck.Count; i++)
         {

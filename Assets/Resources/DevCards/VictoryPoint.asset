@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8fa5cc3515a443459c56aefe3385d68, type: 3}
-  m_Name: Kinght
+  m_Name: VictoryPoint
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
-  cardName: "\u9A0E\u58EB"
-  cardType: 1
+  name: "\u52DD\u5229\u30DD\u30A4\u30F3\u30C8"
+  type: 2
   icon: {fileID: 0}

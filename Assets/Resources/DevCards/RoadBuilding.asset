@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8fa5cc3515a443459c56aefe3385d68, type: 3}
   m_Name: RoadBuilding
   m_EditorClassIdentifier: Assembly-CSharp::DevCardData
-  cardName: "\u8857\u9053\u5EFA\u8A2D"
-  cardType: 3
+  name: "\u8857\u9053\u5EFA\u8A2D"
+  type: 3
   icon: {fileID: 0}

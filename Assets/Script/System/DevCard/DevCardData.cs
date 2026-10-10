@@ -13,7 +13,7 @@ public enum DevCardType
 [CreateAssetMenu(menuName = "Catan/DevCard")]
 public class DevCardData : ScriptableObject
 {
-    public string cardName;
-    public DevCardType cardType;
+    public string name;
+    public DevCardType type;
     public Sprite icon;
 }

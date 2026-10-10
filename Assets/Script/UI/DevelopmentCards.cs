@@ -4,8 +4,8 @@ using UnityEngine.UIElements;
 // 開発カードのUI管理クラス
 public class CardData
 {
-    public static float width = 100;  // カードの幅
-    public static float height = 200; // カードの高さ
+    public static float width = 180;  // カードの幅
+    public static float height = 300; // カードの高さ
 }
 
 public class DevelopmentCards : MonoBehaviour
@@ -38,11 +38,11 @@ public class DevelopmentCards : MonoBehaviour
         var uiDocument = GetComponent<UIDocument>();
         var root = uiDocument.rootVisualElement;
 
-        res = root.Q<VisualElement>("ResourcesElement");
+        res = root.Q<VisualElement>("DevelopmentCards");
     }
 
     // カードの作成
-    public void CreateCard(DevCardDeck cardType)
+    public void CreateCard(DevCardData cardType)
     {
         // カードの作成
         var card = new Button();
@@ -51,5 +51,18 @@ public class DevelopmentCards : MonoBehaviour
 
         // 親の設定
         res.Add(card);
+
+        // カードの情報設定
+        if(cardType.icon != null)
+        {
+        card.style.backgroundImage = new StyleBackground(cardType.icon.texture);
+        }
+
+        // クリックイベント設定
+        card.clicked += () =>
+        {
+            // カードの使用処理
+            DevCardManager.Instance.UseDevCard(cardType.type);
+        };
     }
 }
