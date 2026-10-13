@@ -55,14 +55,27 @@ public class DevelopmentCards : MonoBehaviour
         // カードの情報設定
         if(cardType.icon != null)
         {
-        card.style.backgroundImage = new StyleBackground(cardType.icon.texture);
+            card.style.backgroundImage = new StyleBackground(cardType.icon.texture);
         }
+
+        DevCardType targetType = cardType.type;
+        int targetID = cardType.cardID;
 
         // クリックイベント設定
         card.clicked += () =>
         {
             // カードの使用処理
-            DevCardManager.Instance.UseDevCard(cardType.type);
+            DevCardManager.Instance.UseDevCard(targetType);
+
+            // 発展カードのUIの更新
+            Player current = TurnManager.Instance.GetCurrentPlayer();
+            current.RemoveDevCard(targetType, targetID);
         };
+    }
+
+    // カードの削除
+    public void RemoveCard()
+    {
+        res.Clear();
     }
 }

@@ -52,12 +52,19 @@ public class DevCardDeck : MonoBehaviour
     // 指定されたパスのカードを指定枚数追加する補助メソッド
     private void AddCardsToDeck(string path, int count)
     {
-        DevCardData cardData = Resources.Load<DevCardData>(path);
-        if (cardData != null)
+        DevCardData originalCardData = Resources.Load<DevCardData>(path);
+        if (originalCardData != null)
         {
             for (int i = 0; i < count; i++)
             {
-                deck.Add(cardData);
+                // 元データを複製（Instantiate）して、それぞれ独立したインスタンスにする
+                DevCardData newCard = Instantiate(originalCardData);
+                
+                // デッキに追加
+                deck.Add(newCard);
+                
+                // 現在のデッキの総数（deck.Count - 1）を通し番号のユニークなIDとして設定
+                newCard.cardID = deck.Count - 1; 
             }
         }
         else

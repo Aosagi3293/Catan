@@ -47,4 +47,36 @@ public class Player : MonoBehaviour
     {
         usedThisTurn.Clear();
     }
+
+    // 発展カードのIDを返すメソッド
+    public int GetDevCardID(DevCardData card)
+    {
+        return card.cardID;
+    }
+
+    // 発展カードの作成
+    public void CreateDevCard()
+    {
+        // 発展カードのUIを全削除
+        DevelopmentCards.Instance.RemoveCard();
+
+        // 発展カードのUIを作成
+        for(int i = 0; i < devCards.Count; i++)
+        {
+            DevelopmentCards.Instance.CreateCard(devCards[i]);
+        }
+    }
+
+    // 発展カードをリストから削除するメソッド
+    public void RemoveDevCard(DevCardType type, int cardID)
+    {
+        var cardToRemove = devCards.Find(card => card.type == type && card.cardID == cardID);
+        if(cardToRemove != null)
+        {
+            devCards.Remove(cardToRemove);
+        }
+
+        // 発展カードのUIの更新
+        CreateDevCard();
+    }
 }

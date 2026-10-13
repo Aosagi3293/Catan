@@ -275,7 +275,7 @@ public class GameManager : MonoBehaviour
                 // カードをプレイヤーに追加
                 current.devCards.Add(card);
                 current.usedThisTurn.Add(card);
-                DevelopmentCards.Instance.CreateCard(card);
+                current.CreateDevCard();
             }
         }
         else

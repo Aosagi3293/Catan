@@ -16,4 +16,5 @@ public class DevCardData : ScriptableObject
     public string name;
     public DevCardType type;
     public Sprite icon;
+    public int cardID;
 }
